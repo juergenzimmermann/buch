@@ -9,9 +9,7 @@ Inhalt
 - [Server-Endpunkt für Prometheus](#server-endpunkt-für-prometheus)
 - [Prometheus als Toolkit für Monitoring](#prometheus-als-toolkit-für-monitoring)
 - [Grafana: Dashboards zur Visualisierung](#grafana-dashboards-zur-visualisierung)
-  - [Initiale Konfiguration des Grafana-Dashboards](#initiale-konfiguration-des-grafana-dashboards)
-  - [Aufruf eines existierenden Dashboards](#aufruf-eines-existierenden-dashboards)
-  - [SQLite als DB-System](#sqlite-als-db-system)
+- [SQLite als DB-System](#sqlite-als-db-system)
 
 ---
 
@@ -68,51 +66,15 @@ mit `http://localhost:9090/targets` anzeigen lassen.
 
 ## Grafana: Dashboards zur Visualisierung
 
-Mit der URL `http://localhost:3333` gemäß der Konfiguration in `compose.yml` im
-Verzeichnis `extras\compose\prometheus-grafana` greift man auf den Grafana-Server
-zu und muss zunächst ein vorhandenes Dashboard auswählen oder ein eigenes Dashboard
-implementieren.
-
-Auf der Webseite `https://rigorousthemes.com/blog/best-grafana-dashboard-examples`
-kann man einen Eindruck erhalten, welche Visualisierungen mit Grafana möglich sind.
+Mit der URL `http://localhost:3333` gemäß der Konfiguration in `compose.yml` greift man
+auf den Grafana-Server zu. Das Grafana-Plugin _grafana-exploretraces-app_ wurde durch
+`compose.yml` beim initialen Start von _Grafana_ mitinstalliert, so dass der Menüpunkt
+_Drilldown_ verfügbar ist. Im Unterpunkt _Metrics_ werden die durch _Prometheus_
+verfügbaren Metriken visualisiert.
 
 **BEACHTE**: Grafana nutzt als Default-Port _3000_ und damit denselben Port wie
 JavaScript-basierte Serveranwendungen mit _Node_, _Express_, _Hono_, _Nest_ oder
 _Bun_.
-
-### Initiale Konfiguration des Grafana-Dashboards
-
-Der Graphana-Server ist als Docker-Container in `compose.yml` mit Port `3333`
-umkonfiguriert, weil der voreingstellte Port `3000` bereits durch _Node_ belegt ist.
-Wenn man in einem Webbrowser `http://localhost:3333` aufruft, muss man sich nicht
-einloggen, weil in `compose.yml` die Umgebungsvariable `GF_AUTH_ANONYMOUS_ENABLED`
-auf `true` gesetzt ist und `GF_AUTH_ANONYMOUS_ORG_ROLE` auf `Admin`.
-
-Wenn man Grafana zum ersten Mal startet ([s.o.](#vorbereitung)) und ein Dashboard
-konfigurieren möchte, muss man eine leere Datei `grafana.db` im Verzeichnis
-`extras\compose\prometheus-grafana` bereitstellen. In dieser Datei werden die
-Daten von Grafana als SQLite-DB gespeichert ([s.u.](#sqlite-als-db-system)).
-Ggf. fährt man Grafana und Prometheus wieder herunter, um `grafana.db` zu löschen
-und als leere Datei anzulegen.
-
-Zuerst klickt man auf den Menüpunkt _Dashboards_ am linken Rand, anschließend auf das
-Dropdown-Menü _New_ und wählt den Eintrag _Import dashboard_ aus. Im Eingabefeld für
-_Grafana.com dashboard URL or ID_ gibt man z.B. die ID `11159` ein (siehe
-https://grafana.com/grafana/dashboards/11159-nodejs-application-dashboard),
-das übrigens auch mit _Bun_ nutzbar ist.
-
-Danach klickt man auf den Button _Load_. Im Dropdown-Menü _DS Prometheus_ wählt man
-die Option _prometheus default_ aus, was in der Datei `datasource.yml` im Verzeichnis
-`extras\compose\prometheus-grafana\grafana-datasources` konfiguriert ist.
-Abschließend klickt man auf den Button _Import_.
-
-### Aufruf eines existierenden Dashboards
-
-Wenn man einmal das obige Dashboard konfiguriert hat, kann man später die beiden
-Server für Prometheus und Grafana starten und für Grafana die URL `http://localhost:3333`
-aufrufen. Im Navigationsmenü im linken Rand wählt man den Menüpunkt _Dashboards_ aus
-und klickt _NodeJS Application Dashboard_ an. Auch hier ist es empfehlenswert rechts oben
-_Last 5 minutes_ im Dropdown-Menü auszuwählen.
 
 ### SQLite als DB-System
 

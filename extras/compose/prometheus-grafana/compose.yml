@@ -90,6 +90,12 @@ services:
       GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
       #GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
       #GF_AUTH_DISABLE_LOGIN_FORM: true
+      # "Drilldown > Metrics" statt ein separates Dashboard in Grafana
+      # https://grafana.com/docs/tempo/latest/visualize-traces
+      # https://grafana.com/docs/grafana-cloud/learn-and-build/visualizations/simplified-exploration/traces
+      # https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/#install-plugins-in-the-docker-container
+      # https://grafana.com/grafana/plugins/grafana-exploretraces-app
+      GF_PLUGINS_PREINSTALL: grafana-exploretraces-app@3.2.0
     networks: [acme-network]
     #user: "grafana"
     container_name: grafana
