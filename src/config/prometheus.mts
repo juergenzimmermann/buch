@@ -14,28 +14,46 @@
 // You should have received a copy of the GNU General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-// https://medium.com/@tiffanyadisuryo/setting-up-a-prometheus-and-grafana-monitoring-system-for-my-bun-js-backend-243c4c3cd29d
-
+import { AggregationType, MeterProvider } from '@opentelemetry/sdk-metrics';
 import { type Context, Hono, type Next } from 'hono';
-import { Counter, Histogram, collectDefaultMetrics, register } from '@prometheus-io/client';
+import { PrometheusExporter, PrometheusSerializer } from '@opentelemetry/exporter-prometheus';
+import { ATTR_SERVICE_NAME } from '@opentelemetry/semantic-conventions';
 import { defineMiddleware } from 'hono/factory';
+import { getConfig } from './config.mts';
+import { resourceFromAttributes } from '@opentelemetry/resources';
 
-// Metriken für Prometheus mit Default-Daten konfigurieren
-collectDefaultMetrics();
+const { metrics } = await getConfig();
 
-// Metrik: gesamte Anzahl an HTTP-Requests
-const httpRequestsTotal = new Counter({
-    name: 'http_requests_total',
-    help: 'Gesamte Anzahl an HTTP-Requests',
-    labelNames: ['method', 'path', 'status_code'],
+const exporter = new PrometheusExporter({ preventServerStart: true });
+const serializer = new PrometheusSerializer('', false, undefined, false, true);
+
+const meterProvider = new MeterProvider({
+    resource: resourceFromAttributes({
+        [ATTR_SERVICE_NAME]: metrics.serviceName,
+    }),
+    readers: [exporter],
+    views: [
+        {
+            instrumentName: 'http_request_duration_seconds',
+            aggregation: {
+                type: AggregationType.EXPLICIT_BUCKET_HISTOGRAM,
+                options: {
+                    boundaries: [0.1, 0.3, 0.5, 0.7, 1, 3, 5, 7, 10],
+                },
+            },
+        },
+    ],
 });
 
-// Metrik: Histogramm mit Dauer von HTTP-Requests
-const httpRequestDurationSeconds = new Histogram({
-    name: 'http_request_duration_seconds',
-    help: 'Dauer von HTTP-Requests in Sekunden',
-    labelNames: ['method', 'path', 'status_code'],
-    buckets: [0.1, 0.3, 0.5, 0.7, 1, 3, 5, 7, 10],
+const meter = meterProvider.getMeter(metrics.serviceName);
+
+const httpRequestsTotal = meter.createCounter('http_requests_total', {
+    description: 'Gesamte Anzahl an HTTP-Requests',
+});
+
+const httpRequestDurationSeconds = meter.createHistogram('http_request_duration_seconds', {
+    description: 'Dauer von HTTP-Requests in Sekunden',
+    unit: 's',
 });
 
 /**
@@ -53,9 +71,10 @@ export const trackMetrics = defineMiddleware(async (c: Context, next: Next) => {
     const { res } = c;
     const { status } = res;
     const duration = (Date.now() - start) / 1000;
+    const attributes = { method, path, status_code: status };
 
-    httpRequestsTotal.inc({ method, path, status_code: status });
-    httpRequestDurationSeconds.observe({ method, path, status_code: status }, duration);
+    httpRequestsTotal.add(1, attributes);
+    httpRequestDurationSeconds.record(duration, attributes);
 });
 
 /**
@@ -65,8 +84,10 @@ export const trackMetrics = defineMiddleware(async (c: Context, next: Next) => {
 export const router = new Hono();
 
 router.get('/', async (c) => {
-    const text = await register.metrics();
-    return c.text(text, 200, {
-        'Content-Type': register.contentType,
-    });
+    const { resourceMetrics, errors } = await exporter.collect();
+    if (errors.length > 0) {
+        throw new AggregateError(errors, 'Fehler beim Sammeln der Prometheus-Metriken');
+    }
+
+    return c.text(serializer.serialize(resourceMetrics));
 });

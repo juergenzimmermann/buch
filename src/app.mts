@@ -52,7 +52,7 @@ const logger = getLogger('app');
 // Globale Middleware muss vor den Routen registriert werden
 // https://hono.dev/docs/guides/middleware#execution-order
 
-// Metriken fuer Prometheus
+// Metriken durch OpenTelemetry fuer Prometheus
 app.use(trackMetrics);
 // Tracing durch Grafana Tempo
 app.use(traceRequests);
