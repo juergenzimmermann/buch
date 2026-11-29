@@ -1,0 +1,71 @@
+# Copyright (C) 2026 - present Juergen Zimmermann, Hochschule Karlsruhe
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+# Aufruf:   docker compose up
+#           docker compose down
+#           docker image inspect grafana/tempo:3.1.1 --format '{{.Config.User}}'
+
+# https://github.com/grafana/tempo/tree/main/example/docker-compose
+# https://grafana.com/oss/tempo
+# https://github.com/grafana/tempo
+
+services:
+  tempo:
+    image: grafana/tempo:3.1.1
+    # https://grafana.com/docs/tempo/latest/set-up-for-tracing/setup-tempo/command-line-flags
+    # https://grafana.com/docs/tempo/latest/set-up-for-tracing/setup-tempo/plan/deployment-modes
+    # https://grafana.com/docs/tempo/latest/reference-tempo-architecture/deployment-modes
+    command: "-config.file=/etc/tempo/config.yaml"
+    ports:
+      - published: 3200
+        target: 3200
+      # OTLP (OpenTelemetry Protocol) gRPC
+      - published: 4317
+        target: 4317
+      # OTLP (OpenTelemetry Protocol) HTTP
+      - published: 4318
+        target: 4318
+    volumes:
+      - type: bind
+        source: ./tempo.yaml
+        target: /etc/tempo/config.yaml
+        read_only: true
+      - type: bind
+        source: ./tempo-data
+        target: /var/tempo
+    networks: [acme-network]
+    user: "tempo:tempo"
+    hostname: tempo
+    container_name: tempo
+    healthcheck:
+      # https://grafana.com/docs/tempo/latest/set-up-for-tracing/setup-tempo/command-line-flags
+      test: ["CMD", "/tempo", "--health"]
+      interval: 30s
+      timeout: 5s
+      retries: 2
+      start_period: 30s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+
+networks:
+  acme-network:
+    name: acme-network

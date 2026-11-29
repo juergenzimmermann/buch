@@ -24,3 +24,4 @@ include:
   - ../postgres/compose.yml
   - ../keycloak/compose.yml
   - ../mailpit/compose.yml
+  - ../grafana-tempo/compose.yml
