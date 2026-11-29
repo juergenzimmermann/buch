@@ -25,16 +25,17 @@ const { level } = config.log;
 
 /**
  * Middleware für Hono, um bei einem eingegangenen Request die HTTP-Methode und
- * die URL zu protokollieren.
+ * die URL zu protokollieren - außer für Prometheus-Metriken.
  * @author [Jürgen Zimmermann](mailto:Juergen.Zimmermann@h-ka.de)
  */
 // https://hono.dev/docs/guides/middleware
 export const requestLogger = defineMiddleware(async (c: Context, next: Next) => {
-    if (level !== 'debug' && level !== 'trace') {
+    const { url } = c.req;
+    if ((level !== 'debug' && level !== 'trace') || url.endsWith('/metrics/')) {
         return await next();
     }
 
-    const { method, url } = c.req;
+    const { method } = c.req;
     logger.debug('method=%s, url=%s', method, url);
     return await next();
 });

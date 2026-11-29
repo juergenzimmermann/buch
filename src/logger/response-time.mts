@@ -27,12 +27,12 @@ const { hasTemporal } = server;
 
 /**
  * Middleware für Hono, um vor dem Abschicken eines Response dessen Antwortzeit
- * und den Statuscode zu protokollieren.
+ * und den Statuscode zu protokollieren - außer für Prometheus-Metriken.
  * @author [Jürgen Zimmermann](mailto:Juergen.Zimmermann@h-ka.de)
  */
 // https://hono.dev/docs/guides/middleware
 export const responseTime = defineMiddleware(async (c: Context, next: Next) => {
-    if (level !== 'debug' && level !== 'trace') {
+    if ((level !== 'debug' && level !== 'trace') || c.req.url.endsWith('/metrics/')) {
         return await next();
     }
 
