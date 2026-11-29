@@ -29,7 +29,7 @@ services:
         target: 3000
     volumes:
       - type: bind
-        source: ./grafana-datasources
+        source: ./datasources
         target: /etc/grafana/provisioning/datasources
         read_only: true
       - type: bind

@@ -21,6 +21,7 @@ import { ATTR_SERVICE_NAME } from '@opentelemetry/semantic-conventions';
 import { defineMiddleware } from 'hono/factory';
 import { getConfig } from './config.mts';
 import { resourceFromAttributes } from '@opentelemetry/resources';
+import { routePath } from 'hono/route';
 
 const { metrics } = await getConfig();
 
@@ -42,6 +43,15 @@ const meterProvider = new MeterProvider({
                 },
             },
         },
+        {
+            instrumentName: 'http.server.request.duration',
+            aggregation: {
+                type: AggregationType.EXPLICIT_BUCKET_HISTOGRAM,
+                options: {
+                    boundaries: [0.1, 0.3, 0.5, 0.7, 1, 3, 5, 7, 10],
+                },
+            },
+        },
     ],
 });
 
@@ -56,6 +66,26 @@ const httpRequestDurationSeconds = meter.createHistogram('http_request_duration_
     unit: 's',
 });
 
+const httpServerRequestDuration = meter.createHistogram('http.server.request.duration', {
+    description: 'Duration of HTTP server requests',
+    unit: 's',
+});
+
+const httpServerActiveRequests = meter.createUpDownCounter('http.server.active_requests', {
+    description: 'Number of active HTTP server requests',
+    unit: '{request}',
+});
+
+const httpServerRequestBodySize = meter.createHistogram('http.server.request.body.size', {
+    description: 'Size of HTTP server request bodies',
+    unit: 'By',
+});
+
+const httpServerResponseBodySize = meter.createHistogram('http.server.response.body.size', {
+    description: 'Size of HTTP server response bodies',
+    unit: 'By',
+});
+
 /**
  * Middleware für Hono, um bei einem eingegangenen Request Metriken für
  * Prometheus zu erzeugen.
@@ -65,16 +95,46 @@ const httpRequestDurationSeconds = meter.createHistogram('http_request_duration_
 export const trackMetrics = defineMiddleware(async (c: Context, next: Next) => {
     const start = Date.now();
     const { path, method } = c.req;
+    const activeAttributes = { 'http.request.method': method };
+    const requestBodySize = c.req.header('content-length');
+    const parsedRequestBodySize =
+        requestBodySize !== undefined && /^\d+$/u.test(requestBodySize)
+            ? Number(requestBodySize)
+            : undefined;
 
-    await next(); // oxlint-disable-line node/callback-return
+    httpServerActiveRequests.add(1, activeAttributes);
 
-    const { res } = c;
-    const { status } = res;
-    const duration = (Date.now() - start) / 1000;
-    const attributes = { method, path, status_code: status };
+    try {
+        await next(); // oxlint-disable-line node/callback-return
 
-    httpRequestsTotal.add(1, attributes);
-    httpRequestDurationSeconds.record(duration, attributes);
+        const { res } = c;
+        const { status } = res;
+        const duration = (Date.now() - start) / 1000;
+        const attributes = { method, path, status_code: status };
+        const httpAttributes = {
+            ...activeAttributes,
+            'http.route': routePath(c, -1),
+            'http.response.status_code': status,
+        };
+
+        httpRequestsTotal.add(1, attributes);
+        httpRequestDurationSeconds.record(duration, attributes);
+        httpServerRequestDuration.record(duration, httpAttributes);
+
+        if (parsedRequestBodySize !== undefined && Number.isSafeInteger(parsedRequestBodySize)) {
+            httpServerRequestBodySize.record(parsedRequestBodySize, httpAttributes);
+        }
+
+        const responseBodySize = res.headers.get('content-length');
+        if (responseBodySize !== null && /^\d+$/u.test(responseBodySize)) {
+            const parsedResponseBodySize = Number(responseBodySize);
+            if (Number.isSafeInteger(parsedResponseBodySize)) {
+                httpServerResponseBodySize.record(parsedResponseBodySize, httpAttributes);
+            }
+        }
+    } finally {
+        httpServerActiveRequests.add(-1, activeAttributes);
+    }
 });
 
 /**
