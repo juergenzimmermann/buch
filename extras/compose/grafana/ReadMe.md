@@ -20,7 +20,7 @@ Schließlich startet man den Docker Container für _Grafana_.
 
 ## Grafana: Dashboards zur Visualisierung
 
-Mit der URL `http://localhost:3000` gemäß der Konfiguration in `compose.yml` greift man
+Mit der URL `http://localhost:3333` gemäß der Port-Konfiguration in `compose.yml` greift man
 auf den Grafana-Server zu. Das Grafana-Plugin _grafana-exploretraces-app_ wurde durch
 `compose.yml` beim initialen Start von _Grafana_ mitinstalliert, so dass der Menüpunkt
 _Drilldown_ verfügbar ist. Im Unterpunkt _Metrics_ werden die durch _Prometheus_
