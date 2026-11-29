@@ -7,3 +7,4 @@
 *.cer binary
 *.pem binary
 pnpm-lock.json binary
+grafana.db binary
