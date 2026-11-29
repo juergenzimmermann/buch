@@ -16,8 +16,8 @@
 
 // https://medium.com/@tiffanyadisuryo/setting-up-a-prometheus-and-grafana-monitoring-system-for-my-bun-js-backend-243c4c3cd29d
 
-import { type Context, type Next } from 'hono';
-import { Counter, Histogram, collectDefaultMetrics } from '@prometheus-io/client';
+import { type Context, Hono, type Next } from 'hono';
+import { Counter, Histogram, collectDefaultMetrics, register } from '@prometheus-io/client';
 import { defineMiddleware } from 'hono/factory';
 
 // Metriken für Prometheus mit Default-Daten konfigurieren
@@ -56,4 +56,17 @@ export const trackMetrics = defineMiddleware(async (c: Context, next: Next) => {
 
     httpRequestsTotal.inc({ method, path, status_code: status });
     httpRequestDurationSeconds.observe({ method, path, status_code: status }, duration);
+});
+
+/**
+ * Router für die Metriken für Prometheus.
+ * @author [Jürgen Zimmermann](mailto:Juergen.Zimmermann@h-ka.de)
+ */
+export const router = new Hono();
+
+router.get('/', async (c) => {
+    const text = await register.metrics();
+    return c.text(text, 200, {
+        'Content-Type': register.contentType,
+    });
 });
