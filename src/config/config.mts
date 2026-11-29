@@ -144,6 +144,19 @@ const ConfigSchema = z.object({
             .default(logLevelDefault),
         pretty: z.boolean().default(false),
     }),
+
+    tracing: z.object({
+        https: z.boolean().default(true),
+        host: z.string().default('tempo'),
+        // oxlint-disable-next-line no-magic-numbers
+        port: z.number().int().min(1).max(65535).default(4318),
+        path: z.string().default('/v1/traces'),
+        serviceName: z.string().default('buch'),
+    }),
+
+    metrics: z.object({
+        serviceName: z.string().default('buch'),
+    }),
 });
 
 export type Config = z.infer<typeof ConfigSchema>;

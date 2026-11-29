@@ -19,6 +19,7 @@ import { createSecureServer } from 'node:http2';
 import { disconnectDB } from './config/db.mts';
 import { getConfig } from './config/config.mts';
 import { getLogger } from './logger/logger.mts';
+import { otelSdk } from './config/otel-sdk.mts';
 import { populate } from './config/dev/db-populate.mts';
 import process from 'node:process';
 import { readFile } from 'node:fs/promises';
@@ -36,6 +37,8 @@ if (nodeEnv === 'development' || nodeEnv === 'test') {
     // selbst-signiertes Zertifikat: Umgebungsvariable NODE_TLS_REJECT_UNAUTHORIZED setzen
     process.env['NODE_TLS_REJECT_UNAUTHORIZED'] = '0';
 }
+
+otelSdk.start();
 
 // app.fetch ist ist eine Funktion passend zur Signatur von fetch von @hono/node-server (s.u.):
 // (request: Request) => Response | Promise<Response>
@@ -96,6 +99,8 @@ await banner();
 
 // KEINE asynchrone Funktion
 process.on('SIGINT', () => {
+    otelSdk.shutdown();
+
     // IIFE  = Immediately Invoked Function Expression
     // IIAFE = Immediately Invoked Asynchronous Function Expression
     (async () => {

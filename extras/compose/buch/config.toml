@@ -54,3 +54,13 @@ port = 1025
 # Auskommentieren fuer Lasttests
 level = "debug"
 pretty = true
+
+[tracing]
+https = false
+host = "localhost"
+#port = 4318
+#path = "/v1/traces"
+#service-name = "buch"
+
+[metrics]
+#service-name = "buch"

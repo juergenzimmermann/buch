@@ -33,10 +33,6 @@ savePrefix: ""
 # https://pnpm.io/settings/build#allowbuilds
 allowBuilds:
   esbuild: true
-  #pnpm add -D github:birkskyum/typedoc#ts-7.1
-  #typedoc@https://codeload.github.com/birkskyum/typedoc/tar.gz/18099a7bc596326cca17dae294868c2b887a005d: true
-
-# https://pnpm.io/settings/other#dedupedirectdeps
 dedupeDirectDeps: true
 
 # Keine Dependencies von Git-Repositories git+ssh://... und von direkten URLs zu TARs https://.../package.tgz
@@ -64,13 +60,13 @@ permissions:
         drizzle-pull,
         drizzle-responses-and-errors,
       ]
+  protobufjs:
+    build: true
 
 skills:
   dirs:
     - .agent/skills
     - .agents/skills
     - .claude/skills
-    - .cursor/skills
     - .gemini/skills
     - .github/skills
-    - .windsurf/skills

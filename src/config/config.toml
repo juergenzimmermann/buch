@@ -68,3 +68,13 @@ dir = "./log"
 # Auskommentieren fuer Lasttests
 level = "debug"
 pretty = true
+
+[tracing]
+https = false
+host = "localhost"
+#port = 4318
+#path = "/v1/traces"
+#serviceName = "buch"
+
+[metrics]
+#serviceName = "buch"
