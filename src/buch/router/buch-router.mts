@@ -24,6 +24,7 @@ import { Hono } from 'hono';
 import { createPage } from './page.mts';
 import { createPageable } from '../repository/pageable.mts';
 import { getLogger } from '../../logger/logger.mts';
+import { withSpan } from '../../config/otel.mts';
 
 /**
  * Router für die Verwaltung von Bücher.
@@ -39,47 +40,49 @@ const logger = getLogger('buch-router');
 // Empfehlung: Handler direkt nach der Pfad-Definition, keine ausgelagerten Controller
 // https://hono.dev/docs/guides/best-practices#don-t-make-controllers-when-possible
 // Arrow Function
-router.get('/:id', async (c) => {
-    const { req } = c;
-    // https://hono.dev/docs/api/request
-    // "Optional Chaining" und "Nullish Coaleshing"
-    const accept = req.header('Accept')?.toLowerCase() ?? '*/*';
-    // (Un)named capture groups ab ES2018
-    if (accept !== '*/*' && !/(?:json|html)/u.test(accept)) {
-        logger.debug('get: Accept=%s', accept);
-        // https://hono.dev/docs/api/context#body
-        // Not Acceptable
-        return c.body(null, 406);
-    }
+router.get('/:id', (c) =>
+    withSpan('router:getById', async (_span) => {
+        const { req } = c;
+        // https://hono.dev/docs/api/request
+        // "Optional Chaining" und "Nullish Coaleshing"
+        const accept = req.header('Accept')?.toLowerCase() ?? '*/*';
+        // (Un)named capture groups ab ES2018
+        if (accept !== '*/*' && !/(?:json|html)/u.test(accept)) {
+            logger.debug('get: Accept=%s', accept);
+            // https://hono.dev/docs/api/context#body
+            // Not Acceptable
+            return c.body(null, 406);
+        }
 
-    const id = req.param('id');
-    logger.debug('get: id=%s', id);
-    const idNumber = Number.parseInt(id, 10);
-    if (Number.isNaN(idNumber)) {
-        // https://hono.dev/docs/api/context#notfound
-        return c.notFound();
-    }
+        const id = req.param('id');
+        logger.debug('get: id=%s', id);
+        const idNumber = Number.parseInt(id, 10);
+        if (Number.isNaN(idNumber)) {
+            // https://hono.dev/docs/api/context#notfound
+            return c.notFound();
+        }
 
-    const buch = await findById(idNumber);
+        const buch = await findById(idNumber);
 
-    // ETags
-    // https://hono.dev/docs/api/request#header
-    const ifNonMatch = req.header('If-None-Match');
-    const { version } = buch;
-    if (ifNonMatch === `"${version}"`) {
-        logger.debug('get: Not Modified');
-        // https://hono.dev/docs/api/context#body
-        return c.body(null, 304);
-    }
+        // ETags
+        // https://hono.dev/docs/api/request#header
+        const ifNonMatch = req.header('If-None-Match');
+        const { version } = buch;
+        if (ifNonMatch === `"${version}"`) {
+            logger.debug('get: Not Modified');
+            // https://hono.dev/docs/api/context#body
+            return c.body(null, 304);
+        }
 
-    logger.debug('get: version=%d', version);
-    // https://hono.dev/docs/api/context#header
-    const { header, json } = c;
-    header('ETag', `"${version}"`);
+        logger.debug('get: version=%d', version);
+        // https://hono.dev/docs/api/context#header
+        const { header, json } = c;
+        header('ETag', `"${version}"`);
 
-    logger.debug('get: %o', buch);
-    return json(buch);
-});
+        logger.debug('get: %o', buch);
+        return json(buch);
+    }),
+);
 
 // =============================================================================
 // S u c h e   m i t   Q u e r y - P a r a m e t e r

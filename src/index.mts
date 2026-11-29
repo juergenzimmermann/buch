@@ -19,7 +19,7 @@ import { createSecureServer } from 'node:http2';
 import { disconnectDB } from './config/db.mts';
 import { getConfig } from './config/config.mts';
 import { getLogger } from './logger/logger.mts';
-import { otelSdk } from './config/otel-sdk.mts';
+import { otelSdk } from './config/otel.mts';
 import { populate } from './config/dev/db-populate.mts';
 import process from 'node:process';
 import { readFile } from 'node:fs/promises';

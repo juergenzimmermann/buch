@@ -25,7 +25,7 @@ services:
   grafana:
     image: grafana/grafana:13.3.2
     ports:
-      - published: 3000
+      - published: 3333
         target: 3000
     volumes:
       - type: bind

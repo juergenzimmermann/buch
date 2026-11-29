@@ -2,17 +2,20 @@
 
 [Juergen Zimmermann](mailto:Juergen.Zimmermann@h-ka.de)
 
-## Spans durch Micrometer
+## Spans durch Hono
 
-Methoden von _Controller_- und _Service_-Klassen werden mit der Annotation
-`@Observed` von _Micrometer_ markiert, um _Spans_ für einen _Trace_ zu definieren.
-So kann später im laufenden Betrieb mit _Grafana_ eine _Latency Analyse_ durchgeführt
-werden.
+Die Hono-Anwendung erzeugt für jeden HTTP-Request einen Server-Span mit HTTP-Methode,
+Route und Response-Status. Die OTLP-HTTP-Konfiguration steht in
+`src\config\config.toml`:
 
-## Konfiguration in application.yml
-
-In `application.yml` setzt man die Property `opentelemetry.tracing.export.otlp.endpoint`
-auf den Wert `http://localhost:4318/v1/traces`, d.h. auf HTTP-Endpunkt für Grafana Tempo.
+```toml
+[tracing]
+https = false
+host = "localhost" # oder "tempo" im selben Docker-Netzwerk
+port = 4318
+path = "/v1/traces"
+serviceName = "buch"
+```
 
 ## Backend-Server
 

@@ -25,6 +25,7 @@ import { NotFoundError } from './errors.mts';
 import { type Pageable } from '../repository/pageable.mts';
 import { type Slice } from './slice.mts';
 import { getLogger } from '../../logger/logger.mts';
+import { span } from '../../config/otel.mts';
 
 // Rueckgabetyp Promise bei asynchronen Funktionen
 //    ab ES2015
@@ -46,7 +47,7 @@ const logger = getLogger('buch-service');
  * @returns Das gefundene Buch in einem Promise.
  * @throws NotFoundError falls kein Buch mit der ID existiert
  */
-export const findById = async (id: number): Promise<Readonly<BuchDTO>> => {
+export const findById = span('service:findById')(async (id: number): Promise<Readonly<BuchDTO>> => {
     logger.debug('findById: id=%d', id);
 
     // Lesen: Keine Transaktion erforderlich
@@ -60,7 +61,7 @@ export const findById = async (id: number): Promise<Readonly<BuchDTO>> => {
 
     logger.debug('findById: buchDTO=%o', buchDTO);
     return buchDTO;
-};
+});
 
 /**
  * Ein Buch asynchron anhand seiner ID suchen und den Titel und die Abbildungen mitladen

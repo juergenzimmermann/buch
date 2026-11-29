@@ -35,6 +35,7 @@ import { responseTime } from './logger/response-time.mts';
 import { router } from './buch/router/buch-router.mts';
 import { secureHeaders } from 'hono/secure-headers';
 import { showRoutes } from 'hono/dev';
+import { traceRequests } from './config/otel.mts';
 import { trackMetrics } from './monitoring/prometheus-metrics.mts';
 
 /**
@@ -51,6 +52,9 @@ const logger = getLogger('app');
 
 // Globale Middleware muss vor den Routen registriert werden
 // https://hono.dev/docs/guides/middleware#execution-order
+
+// Tracing durch Grafana Tempo
+app.use(traceRequests);
 
 // Zusaetzliche Security-Header
 const securityHeaders = defineMiddleware(async (c: Context, next: Next) => {

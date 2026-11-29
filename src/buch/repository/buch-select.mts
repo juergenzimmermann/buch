@@ -25,6 +25,7 @@ import { type Suchparameter } from './suchparameter.mts';
 import { buildWhere } from './build-where.mts';
 import { db } from '../../config/db.mts';
 import { getLogger } from '../../logger/logger.mts';
+import { span } from '../../config/otel.mts';
 
 export type AbbildungSelect = typeof abbildungTable.$inferSelect;
 export type TitelSelect = typeof titelTable.$inferSelect;
@@ -55,7 +56,9 @@ const logger = getLogger('buch-select');
  * @returns Das gefundene Buch in einem Promise.
  * @throws NotFoundError falls kein Buch mit der ID existiert
  */
-export const selectById = async (id: number): Promise<Readonly<BuchMitTitelSelect> | undefined> => {
+export const selectById = span('repository:selectById')(async (
+    id: number,
+): Promise<Readonly<BuchMitTitelSelect> | undefined> => {
     logger.debug('selectById: id=%d', id);
 
     // Lesen: Keine Transaktion erforderlich
@@ -68,7 +71,7 @@ export const selectById = async (id: number): Promise<Readonly<BuchMitTitelSelec
 
     logger.debug('selectById: row=%s', row);
     return row;
-};
+});
 
 /**
  * Ein Buch asynchron anhand seiner ID suchen und den Titel und die Abbildungen mitladen
