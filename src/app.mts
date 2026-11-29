@@ -52,6 +52,8 @@ const logger = getLogger('app');
 // Globale Middleware muss vor den Routen registriert werden
 // https://hono.dev/docs/guides/middleware#execution-order
 
+// Metriken fuer Prometheus
+app.use(trackMetrics);
 // Tracing durch Grafana Tempo
 app.use(traceRequests);
 
@@ -62,13 +64,10 @@ const securityHeaders = defineMiddleware(async (c: Context, next: Next) => {
     c.header('X-Frame-Options', 'SAMEORIGIN');
     return await next();
 });
-
 // https://hono.dev/docs/middleware/builtin/secure-headers
 // https://hono.dev/docs/middleware/builtin/cors
 // https://hono.dev/docs/middleware/builtin/compress
 app.use(secureHeaders(), cors(corsOptions), securityHeaders, compress());
-
-app.use(trackMetrics);
 
 if (logger.isLevelEnabled('debug')) {
     app.use(responseTime, requestLogger);
