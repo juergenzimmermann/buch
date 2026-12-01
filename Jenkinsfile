@@ -22,7 +22,7 @@ pipeline {
     tools {
         // Einstellungen > Tools > NodeJS Installationen
         // /var/jenkins_home/tools/jenkins.plugins.nodejs.tools.NodeJSInstallation
-        nodejs 'node-26.13.1'
+        nodejs 'node-26.14.0'
     }
 
     // globale Umgebungsvariable:
@@ -101,7 +101,7 @@ pipeline {
                     ls -al ~/.cache/node
 
                     npm r -g pnpm
-                    npm i -g --allow-scripts=pnpm pnpm@12.24.0
+                    npm i -g --allow-scripts=pnpm pnpm@12.25.1
                     env | sort
                     which pnpm
                     pnpm --version
