@@ -265,9 +265,9 @@ groben Überblick verschaffen, wieviele Sicherheitslücken in den Bibliotheken i
 Image enthalten sind:
 
 ```shell
-    docker scout quickview juergenzimmermann/buch:2026.10.1-hardened
-    docker scout quickview juergenzimmermann/buch:2026.10.1-trixie
-    docker scout quickview juergenzimmermann/buch:2026.10.1-alpine
+    docker scout quickview juergenzimmermann/buch:2027.4.1-hardened
+    docker scout quickview juergenzimmermann/buch:2027.4.1-trixie
+    docker scout quickview juergenzimmermann/buch:2027.4.1-alpine
 ```
 
 Dabei bedeutet:
@@ -284,8 +284,8 @@ Die Details zu den CVE-Records im Image kann man durch das Unterkommando `cves`
 von _Scout_ auflisten:
 
 ```shell
-    docker scout cves juergenzimmermann/buch:2026.10.1-hardened
-    docker scout cves --format only-packages juergenzimmermann/buch:2026.10.1-hardened
+    docker scout cves juergenzimmermann/buch:2027.4.1-hardened
+    docker scout cves --format only-packages juergenzimmermann/buch:2027.4.1-hardened
 ```
 
 Statt der Kommandozeile kann man auch den Menüpunkt "Docker Scout" im
