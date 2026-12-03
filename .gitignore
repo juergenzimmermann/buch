@@ -22,10 +22,11 @@ dependencies.svg
 extras/compose/buch/.env
 extras/compose/grafana-tempo/tempo-data
 extras/compose/grafana/grafana.db
+extras/compose/grafana/private-key.pem
 extras/compose/keycloak/tls/key.pem
 extras/compose/postgres/password.txt
 extras/compose/postgres/init/tls/server.key
-extras/compose/prometheus/prometheus-data
+extras/compose/prometheus/private-key.pem
 extras/bruno/javascript/environments
 src/config/tls/key.pem
 src/beispiele.ts
