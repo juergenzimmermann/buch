@@ -32,4 +32,7 @@ datasources:
     type: prometheus
     # Anfragen an Prometheus erfolgen vom Dashboard im Webbrowser ueber den Grafana-Server als *Proxy*
     access: proxy
-    url: http://prometheus:9090 # DevSkim: ignore DS137138
+    url: https://prometheus:9090
+    jsonData:
+      # selbst-signiertes Zertifikat beim Prometheus-Server
+      tlsSkipVerify: true

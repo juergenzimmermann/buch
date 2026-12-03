@@ -140,10 +140,8 @@ services:
 
 volumes:
   kc_data:
-    name: kc_data
     external: true
   kc_tls:
-    name: kc_tls
     external: true
 
 networks:

@@ -14,8 +14,15 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 # Aufruf:   docker compose up
-#               http://localhost:3333
-#               docker compose exec grafana bash
+#               https://localhost:3333
+#               docker compose exec grafana ash
+#               docker image inspect dhi.io/grafana:13.3.2-debian13 --format '{{.Config.User}}'
+#                   docker create --name grafana-inspect dhi.io/grafana:13.3.2-debian13
+#                   docker cp grafana-inspect:/etc/passwd ./passwd
+#                   docker cp grafana-inspect:/etc/group ./group
+#                   docker cp grafana-inspect:/etc/grafana/grafana.ini ./grafana.ini
+#                   docker rm grafana-inspect
+#           docker inspect grafana --format '{{json .Mounts}}'
 #           docker compose down
 
 # https://grafana.com/blog/2024/03/13/an-opentelemetry-backend-in-a-docker-image-introducing-grafana/otel-lgtm
@@ -23,17 +30,16 @@
 ---
 services:
   grafana:
-    image: grafana/grafana:13.3.2
+    image: dhi.io/grafana:13.3.2-debian13
     ports:
       - published: 3333
         target: 3000
     volumes:
+      # /etc/grafana/provisioning/datasources ist im Image als leeres Verzeichnis vorhanden
+      - grafana_datasources:/etc/grafana/provisioning/datasources:ro
+      - grafana_tls:/etc/grafana/tls:ro
       - type: bind
-        source: ./datasources
-        target: /etc/grafana/provisioning/datasources
-        read_only: true
-      - type: bind
-        # SQLite-Datenbank mit z.B. der Tabelle "dashboard"
+        # SQLite-Datenbank mit z.B. der Tabelle "data_source"
         source: ./grafana.db
         target: /var/lib/grafana/grafana.db
     environment:
@@ -43,6 +49,15 @@ services:
       GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
       #GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
       #GF_AUTH_DISABLE_LOGIN_FORM: true
+
+      # https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/#server
+      GF_SERVER_PROTOCOL: https
+      GF_SERVER_CERT_FILE: /etc/grafana/tls/certificate.crt
+      GF_SERVER_CERT_KEY: /etc/grafana/tls/private-key.pem
+      GF_SERVER_MIN_TLS_VERSION: TLS1.3
+
+      #GF_LOG_LEVEL: debug
+
       # "Drilldown > Metrics" statt ein separates Dashboard in Grafana
       # https://grafana.com/docs/tempo/latest/visualize-traces
       # https://grafana.com/docs/grafana-cloud/learn-and-build/visualizations/simplified-exploration/traces
@@ -50,12 +65,19 @@ services:
       # https://grafana.com/grafana/plugins/grafana-exploretraces-app
       GF_PLUGINS_PREINSTALL: grafana-exploretraces-app@3.2.0
     networks: [acme-network]
-    #user: "grafana"
+    user: "grafana:grafana"
     container_name: grafana
     cap_drop: [ALL]
     healthcheck:
       test:
-        ["CMD", "wget", "--spider", "-q", "http://localhost:3000/api/health"]
+        [
+          "CMD",
+          "wget",
+          "--no-check-certificate",
+          "--spider",
+          "-q",
+          "http://localhost:3000/api/health",
+        ]
       interval: 30s
       timeout: 5s
       retries: 3
@@ -69,6 +91,11 @@ services:
         reservations:
           cpus: "0.5"
           memory: 512M
+volumes:
+  grafana_datasources:
+    external: true
+  grafana_tls:
+    external: true
 
 networks:
   acme-network:

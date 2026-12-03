@@ -15,7 +15,12 @@
 
 # Aufruf:   docker compose up
 #           docker compose down
-#           docker image inspect grafana/tempo:3.1.1 --format '{{.Config.User}}'
+#           docker image inspect dhi.io/tempo:3.1.1-debian13 --format '{{.Config.User}}'
+#             docker create --name tempo-inspect dhi.io/tempo:3.1.1-debian13
+#             docker cp tempo-inspect:/etc/passwd ./passwd
+#             docker cp tempo-inspect:/etc/group ./group
+#             docker rm tempo-inspect
+#           docker inspect tempo --format '{{json .Mounts}}'
 
 # https://github.com/grafana/tempo/tree/main/example/docker-compose
 # https://grafana.com/oss/tempo
@@ -23,7 +28,7 @@
 
 services:
   tempo:
-    image: grafana/tempo:3.1.1
+    image: dhi.io/tempo:3.1.1-debian13
     # https://grafana.com/docs/tempo/latest/set-up-for-tracing/setup-tempo/command-line-flags
     # https://grafana.com/docs/tempo/latest/set-up-for-tracing/setup-tempo/plan/deployment-modes
     # https://grafana.com/docs/tempo/latest/reference-tempo-architecture/deployment-modes
@@ -38,15 +43,11 @@ services:
       - published: 4318
         target: 4318
     volumes:
-      - type: bind
-        source: ./tempo.yaml
-        target: /etc/tempo/config.yaml
-        read_only: true
-      - type: bind
-        source: ./tempo-data
-        target: /var/tempo
+      # /etc/tempo ist im Image nicht als Verzeichnis vorhanden
+      - tempo_config:/etc/tempo:ro
+      - tempo_data:/var/tempo
     networks: [acme-network]
-    user: "tempo:tempo"
+    user: "nonroot:nonroot"
     hostname: tempo
     container_name: tempo
     healthcheck:
@@ -65,6 +66,12 @@ services:
         reservations:
           cpus: "0.5"
           memory: 512M
+
+volumes:
+  tempo_config:
+    external: true
+  tempo_data:
+    external: true
 
 networks:
   acme-network:

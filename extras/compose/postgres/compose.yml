@@ -94,13 +94,10 @@ secrets:
 
 volumes:
   pg_data:
-    name: pg_data
     external: true
   pg_tablespace:
-    name: pg_tablespace
     external: true
   pg_init:
-    name: pg_init
     external: true
 
 networks:

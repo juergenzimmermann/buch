@@ -68,7 +68,6 @@ services:
 
 volumes:
   mailpit:
-    name: mailpit
     external: true
 
 networks:

@@ -11,15 +11,20 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # Aufruf:   docker compose up
-#               http://localhost:9090
+#               https://localhost:9090
 #                   http_server_request_duration_seconds_bucket
 #                   requests-per-second in den letzten 5 Min:
 #                     sum(rate(http_server_request_duration_seconds_count[5m]))
 #                   python_gc_collections_total
-#             docker compose exec prometheus ash
+#               docker image inspect dhi.io/prometheus:3.16.0-debian13 --format '{{.Config.User}}'
+#                   docker create --name prometheus-inspect dhi.io/prometheus:3.16.0-debian13
+#                   docker cp prometheus-inspect:/etc/passwd ./passwd
+#                   docker cp prometheus-inspect:/etc/group ./group
+#                   docker rm grafana-inspect
+#           docker inspect prometheus --format '{{json .Mounts}}'
 #           docker compose down
 
 # https://grafana.com/blog/2024/03/13/an-opentelemetry-backend-in-a-docker-image-introducing-grafana/otel-lgtm
@@ -27,7 +32,13 @@
 ---
 services:
   prometheus:
-    image: prom/prometheus:v3.17.0-rc.0
+    image: dhi.io/prometheus:3.16.0-debian13
+    # https://prometheus.io/docs/prometheus/3.16/configuration/https
+    # https://prometheus.io/docs/guides/tls-encryption
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/var/prometheus
+      - --web.config.file=/etc/prometheus/https/web.yml
     ports:
       - published: 9090
         target: 9090
@@ -36,18 +47,10 @@ services:
         source: ./prometheus.yml
         target: /etc/prometheus/prometheus.yml
         read_only: true
-      - type: bind
-        source: ./prometheus-data
-        target: /prometheus
-      - type: bind
-        source: ../../../src/config/tls/certificate.crt
-        target: /etc/prometheus/certificate.crt
-        read_only: true
-      - type: bind
-        source: ../../../src/config/tls/private-key.pem
-        target: /etc/prometheus/private-key.pem
-        read_only: true
+      - prometheus_data:/var/prometheus
+      - prometheus_https:/etc/prometheus/https:ro
     networks: [acme-network]
+    user: "nonroot:nonroot"
     container_name: prometheus
     # https://docs.docker.com/reference/compose-file/services/#cap_drop
     # https://man7.org/linux/man-pages/man7/capabilities.7.html
@@ -68,6 +71,12 @@ services:
         reservations:
           cpus: "0.5"
           memory: 512M
+
+volumes:
+  prometheus_data:
+    external: true
+  prometheus_https:
+    external: true
 
 networks:
   acme-network:
