@@ -57,7 +57,15 @@ services:
     # https://linux.die.net/man/7/capabilities
     cap_drop: [ALL]
     healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://localhost:9090/-/ready"]
+      test:
+        [
+          "CMD",
+          "wget",
+          "--no-check-certificate",
+          "--spider",
+          "-q",
+          "https://localhost:9090/-/ready",
+        ]
       interval: 30s
       timeout: 5s
       retries: 3
