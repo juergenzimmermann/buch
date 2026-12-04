@@ -18,7 +18,7 @@
 
 services:
   sonarqube:
-    image: sonarqube:26.11.0.134175-community
+    image: dhi.io/sonarqube:26.11.0-debian13
     ports:
       # Port fuer HTTP
       - published: 9000
@@ -27,19 +27,13 @@ services:
       - published: 9092
         target: 9092
     volumes:
-      - type: bind
-        source: C:/Zimmermann/volumes/sonarqube/data
-        target: /opt/sonarqube/data
-      - type: bind
-        source: C:/Zimmermann/volumes/sonarqube/logs
-        target: /opt/sonarqube/logs
-      - type: bind
-        source: C:/Zimmermann/volumes/sonarqube/extensions
-        target: /opt/sonarqube/lib/extensions
-        read_only: true
+      - sq_data:/opt/sonarqube/data
+      - sq_logs:/opt/sonarqube/logs
+      - sq_extensions:/opt/sonarqube/lib/extensions:ro
     environment:
       TZ: Europe/Berlin
     networks: [sonar-network]
+    user: "sonarqube:sonarqube"
     hostname: sonarqube
     container_name: sonarqube
     cap_drop: [ALL]
@@ -52,6 +46,14 @@ services:
         reservations:
           cpus: "2.0"
           memory: 2G
+
+volumes:
+  sq_data:
+    external: true
+  sq_logs:
+    external: true
+  sq_extensions:
+    external: true
 
 networks:
   sonar-network:
