@@ -102,9 +102,10 @@ type AsyncFunction<This, Args extends unknown[], Result> = (
 ) => Promise<Result>;
 
 /**
- * Dekorator, um einen Span für eine asynchrone Funktion im Service oder Repository zu definieren.
+ * Decorator-Factory, um einen Wrapper für eine Funktion bereitzustellen, der einen _Span_ für eine
+ * asynchrone Funktion im _Service_ oder _Repository_ erstellt.
  * @param name Name des Span
- * @param target zu dekorierende Funktion
+ * @param target zu dekorierende Funktion, die im Span aufgerufen wird
  * @returns dekorierte Funktion
  */
 export const span =
