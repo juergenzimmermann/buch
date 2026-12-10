@@ -1,0 +1,57 @@
+# Copyright (C) 2026 - present Juergen Zimmermann, Hochschule Karlsruhe
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+# https://grafana.com/docs/tempo/latest/configuration/manifest
+# https://grafana.com/docs/tempo/latest/configuration
+
+# https://grafana.com/docs/tempo/latest/configuration/#server
+stream_over_http_enabled: true
+
+# https://grafana.com/docs/tempo/latest/configuration/#server
+server:
+  # default
+  http_listen_port: 3200
+
+# https://grafana.com/docs/tempo/latest/configuration/#distributor
+distributor:
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          # default
+          endpoint: "0.0.0.0:4317"
+        http:
+          # default
+          endpoint: "0.0.0.0:4318"
+
+# https://grafana.com/docs/tempo/latest/configuration/#metrics-generator
+storage:
+  trace:
+    backend: local
+    wal:
+      path: /var/tempo/wal
+    local:
+      path: /var/tempo/blocks
+
+# https://grafana.com/docs/tempo/latest/configuration/#backend-scheduler
+# TODO https://github.com/grafana/tempo/issues/7403
+# TODO https://github.com/grafana/tempo/pull/8015
+backend_scheduler:
+  job_timeout: 5m
+
+# https://grafana.com/docs/tempo/latest/configuration/#configure-usage-reporting
+# default: Tempo sendet anonymisierte Daten zum Deployment an Grafana Labs
+usage_report:
+  reporting_enabled: false

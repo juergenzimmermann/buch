@@ -1,0 +1,102 @@
+# Copyright (C) 2023 - present Juergen Zimmermann, Hochschule Karlsruhe
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+# Aufruf:   docker compose up
+#               https://localhost:3333
+#               docker compose exec grafana ash
+#               docker image inspect dhi.io/grafana:13.3.2-debian13 --format '{{.Config.User}}'
+#                   docker create --name grafana-inspect dhi.io/grafana:13.3.2-debian13
+#                   docker cp grafana-inspect:/etc/passwd ./passwd
+#                   docker cp grafana-inspect:/etc/group ./group
+#                   docker cp grafana-inspect:/etc/grafana/grafana.ini ./grafana.ini
+#                   docker rm grafana-inspect
+#           docker inspect grafana --format '{{json .Mounts}}'
+#           docker compose down
+
+# https://grafana.com/blog/2024/03/13/an-opentelemetry-backend-in-a-docker-image-introducing-grafana/otel-lgtm
+
+---
+services:
+  grafana:
+    image: dhi.io/grafana:13.3.3-debian13
+    ports:
+      - published: 3333
+        target: 3000
+    volumes:
+      # /etc/grafana/provisioning/datasources ist im Image als leeres Verzeichnis vorhanden
+      - grafana_datasources:/etc/grafana/provisioning/datasources:ro
+      - grafana_tls:/etc/grafana/tls:ro
+      - type: bind
+        # SQLite-Datenbank mit z.B. der Tabelle "data_source"
+        source: ./grafana.db
+        target: /var/lib/grafana/grafana.db
+    environment:
+      # https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-authentication/grafana
+      # default: admin / admin
+      GF_AUTH_ANONYMOUS_ENABLED: true
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      #GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      #GF_AUTH_DISABLE_LOGIN_FORM: true
+
+      # https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/#server
+      GF_SERVER_PROTOCOL: https
+      GF_SERVER_CERT_FILE: /etc/grafana/tls/certificate.crt
+      GF_SERVER_CERT_KEY: /etc/grafana/tls/private-key.pem
+      GF_SERVER_MIN_TLS_VERSION: TLS1.3
+
+      #GF_LOG_LEVEL: debug
+
+      # "Drilldown > Metrics" statt ein separates Dashboard in Grafana
+      # https://grafana.com/docs/tempo/latest/visualize-traces
+      # https://grafana.com/docs/grafana-cloud/learn-and-build/visualizations/simplified-exploration/traces
+      # https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/#install-plugins-in-the-docker-container
+      # https://grafana.com/grafana/plugins/grafana-exploretraces-app
+      GF_PLUGINS_PREINSTALL: grafana-exploretraces-app@3.2.1
+    networks: [acme-network]
+    user: "grafana:grafana"
+    container_name: grafana
+    cap_drop: [ALL]
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--no-check-certificate",
+          "--spider",
+          "-q",
+          "https://localhost:3000/api/health",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+volumes:
+  grafana_datasources:
+    external: true
+  grafana_tls:
+    external: true
+
+networks:
+  acme-network:
+    name: acme-network
