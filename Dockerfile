@@ -36,7 +36,7 @@
 # https://cheatsheetseries.owasp.org/cheatsheets/NodeJS_Docker_Cheat_Sheet.html
 
 ARG NODE_VERSION_DHI=26.14.0-0 \
-    NODE_VERSION=26.14.0
+    NODE_VERSION=27.0.0-alpha.0.3.0
 # ---------------------------------------------------------------------------------------
 # S t a g e   d i s t
 # ---------------------------------------------------------------------------------------
@@ -56,7 +56,7 @@ RUN <<EOF
   apt-get upgrade --yes --no-show-upgraded
 
   npm r -g pnpm
-  npm i -g pnpm@12.27.0
+  npm i -g pnpm@12.29.0
 
   # Python evtl. fuer pg notwendig
   # "python3-dev" enthaelt "multiprocessing"
@@ -109,7 +109,7 @@ RUN <<EOF
   ln -s /usr/bin/python3.13 /usr/bin/python
   update-ca-certificates
 
-  npm i -g pnpm@12.27.0
+  npm i -g pnpm@12.29.0
 EOF
 
 WORKDIR /home/node

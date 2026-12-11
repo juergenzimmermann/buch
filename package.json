@@ -58,6 +58,8 @@
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "fmt:check:bun": "bun fmt --check",
+    "oxnode": "oxnode ./src/index.mts",
+    "oxnode:watch": "oxnode --watch ./src/index.mts",
     "sonar": "node scripts/sonar-scanner.mts",
     "tsc": "tsc --pretty",
     "tsrs": "tsrs --pretty",
@@ -83,7 +85,7 @@
     "hono": "5.0.0",
     "isbn3": "2.0.14",
     "jose": "6.3.1",
-    "nodemailer": "10.6.5",
+    "nodemailer": "10.6.6",
     "pg": "8.23.1",
     "pino": "10.4.0",
     "pino-pretty": "13.2.0",
@@ -93,6 +95,7 @@
   },
   "devDependencies": {
     "@asciidoctor/core": "4.4.0",
+    "@oxc-node/cli": "1.0.4",
     "@stylistic/eslint-plugin": "6.1.0",
     "@tsconfig/node-ts": "23.6.5",
     "@tsconfig/node26": "26.0.2",
@@ -134,7 +137,7 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "^12.28.0",
+      "version": "^12.29.0",
       "onFail": "warn"
     },
     "runtime": [
@@ -153,6 +156,6 @@
   "engines": {
     "bun": "^1.4.5",
     "node": "^27.0.0",
-    "pnpm": "^12.28.0"
+    "pnpm": "^12.29.0"
   }
 }
