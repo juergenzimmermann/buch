@@ -16,7 +16,7 @@
 // https://vitest.dev/config/#globalsetup
 
 import { BEARER, baseURL } from './constants.mjs';
-import axios, { AxiosHeaders, type AxiosResponse } from 'axios';
+import axios, { AxiosHeaders, type AxiosResponse, HttpStatusCode } from 'axios';
 import { getToken } from './rest/token.mjs';
 
 // "Accept: APPLICATION_JSON" ist default https://axios.rest/pages/advanced/request-config.html#headers
@@ -30,12 +30,18 @@ const dbPopulate = async (token: string) => {
     const headers = new AxiosHeaders();
     headers.setAuthorization(`${BEARER} ${token}`);
 
-    const { data }: AxiosResponse<{ db_populate: string }> = await client.query('', undefined, {
-        headers,
-    });
+    const { data, status }: AxiosResponse<{ db_populate: string }> = await client.query(
+        '',
+        undefined,
+        {
+            headers,
+        },
+    );
 
-    if (data.db_populate !== 'ok') {
-        throw new Error('Fehler bei POST /dev/db_populate');
+    if (status !== HttpStatusCode.Ok || data.db_populate !== 'ok') {
+        console.error(`status=${status}`);
+        console.error(`body=${JSON.stringify(data)}`);
+        throw new Error('Fehler bei QUERY /dev/db_populate');
     }
     console.log('DB wurde neu geladen');
 };
