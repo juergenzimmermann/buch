@@ -207,7 +207,16 @@ Das Mapping von Port `8443` auf `8843` und von `8080` auf `8880` ist in
             Tab "Client Scopes"
                 "javascript-client-dedicated" anklicken
                     Tab "Scope"
-                        "Full Scope Allowed" auf "On" setzen
+                        "Full Scope Allowed" auf "Off" setzen
+                        Assign role
+                            Realm roles
+                                default-roles-javascript
+                                offline_access
+                                uma_authorization
+                            Client roles
+                                manage-account
+                                manage-account-links
+                                view-profile
 
     # https://www.keycloak.org/docs/latest/server_admin/index.html#assigning-permissions-using-roles-and-groups
     Menüpunkt "Users"
@@ -226,6 +235,9 @@ Das Mapping von Port `8443` auf `8843` und von `8080` auf `8880` ist in
                     <Save password> anklicken
             Tab "Role Mapping"
                 Drop-Down-Menü "Assign role" anklicken und "Client roles" auswählen
+                    manage-account
+                    manage-account-links
+                    view-profile
                     "admin"         Haken setzen     (ggf. blättern)
                     <Assign> anklicken
             Tab "Details"
