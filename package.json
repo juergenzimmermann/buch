@@ -135,7 +135,7 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "^12.29.0",
+      "version": "^13.0.0-alpha.0",
       "onFail": "warn"
     },
     "runtime": [
@@ -154,6 +154,6 @@
   "engines": {
     "bun": "^1.4.5",
     "node": "^27.0.0",
-    "pnpm": "^12.29.0"
+    "pnpm": "^13.0.0-alpha.0"
   }
 }

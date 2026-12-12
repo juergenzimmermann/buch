@@ -30,21 +30,16 @@ saveExact: true
 # https://pnpm.io/settings/other#saveprefix
 savePrefix: ""
 
+# https://pnpm.io/settings/other#savetypes
+saveTypes: true
+
 # https://pnpm.io/settings/build#allowbuilds
 allowBuilds:
   esbuild: true
-dedupeDirectDeps: true
 
 # Keine Dependencies von Git-Repositories git+ssh://... und von direkten URLs zu TARs https://.../package.tgz
 # https://pnpm.io/settings/dependency-resolution#blockexoticsubdeps
 blockExoticSubdeps: true
-
-lockfile:
-  format: v13
-
-# Kein Unterverzeichnis node_modules/.pnpm, sondern Sym-Links nach $env:LOCALAPPDATA\\pnpm\store\v11
-# https://pnpm.io/settings/node-modules#virtualstoretype
-#virtualStoreType: global
 
 # audit:
 #   ignore: ["GHSA-ggr8-5vv4-36mx"]
