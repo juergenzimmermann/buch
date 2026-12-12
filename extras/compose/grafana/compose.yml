@@ -30,7 +30,7 @@
 ---
 services:
   grafana:
-    image: dhi.io/grafana:13.3.3-debian13
+    image: dhi.io/grafana:13.4.0-debian13
     ports:
       - published: 3333
         target: 3000
