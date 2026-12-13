@@ -101,7 +101,7 @@ pipeline {
                     ls -al ~/.cache/node
 
                     npm r -g pnpm
-                    npm i -g --allow-scripts=pnpm pnpm@12.29
+                    npm i -g --allow-scripts=pnpm pnpm@13.0.0-alpha.0
                     env | sort
                     which pnpm
                     pnpm --version
