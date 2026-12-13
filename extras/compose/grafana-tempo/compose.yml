@@ -28,7 +28,7 @@
 
 services:
   tempo:
-    image: dhi.io/tempo:3.1.1-debian13
+    image: dhi.io/tempo:3.1.2-debian13
     # https://grafana.com/docs/tempo/latest/set-up-for-tracing/setup-tempo/command-line-flags
     # https://grafana.com/docs/tempo/latest/set-up-for-tracing/setup-tempo/plan/deployment-modes
     # https://grafana.com/docs/tempo/latest/reference-tempo-architecture/deployment-modes
