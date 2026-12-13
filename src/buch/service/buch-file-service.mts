@@ -46,7 +46,7 @@ export const findFileByBuchId = async (
     }
 
     logger.debug(
-        'findFileByBuchId: id=%s, byteLength=%d, filename=%s, mimetype=%s, buchId=%d',
+        'findFileByBuchId: id=%d, byteLength=%d, filename=%s, mimetype=%s, buchId=%d',
         buchFile.id,
         (buchFile.data as Uint8Array<ArrayBuffer>).byteLength,
         buchFile.filename,

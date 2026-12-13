@@ -59,6 +59,6 @@ export const updateBuch = async (
         .set(data)
         .where(eq(buchTable.id, id))
         .returning({ version: buchTable.version });
-    logger.debug('updateBuch: id=%s', id);
+    logger.debug('updateBuch: id=%d', id);
     return version;
 };

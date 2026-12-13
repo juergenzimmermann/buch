@@ -152,7 +152,7 @@ export const find = async (
     suchparameter: Record<string, string | undefined>,
     pageable: Pageable,
 ): Promise<Readonly<Slice<Readonly<BuchDTO>>>> => {
-    logger.debug('find: suchparameter=%s, pageable=%o', JSON.stringify(suchparameter), pageable);
+    logger.debug('find: suchparameter=%o, pageable=%o', suchparameter, pageable);
 
     // Keine Suchparameter?
     const keys = Object.keys(suchparameter);

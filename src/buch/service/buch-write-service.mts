@@ -139,7 +139,7 @@ export const insert = async (buchNeu: BuchNeuType) => {
 // U P D A T E
 // =============================================================================
 const checkLatestVersion = async (id: number, version: number) => {
-    logger.debug('checkLatestVersion: id=%d, version=%s', id, version);
+    logger.debug('checkLatestVersion: id=%d, version=%d', id, version);
 
     const versionDb = await selectVersionById(id);
     if (versionDb === undefined) {

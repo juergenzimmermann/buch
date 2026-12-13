@@ -88,7 +88,7 @@ export const token = async ({ username, password }: TokenData) => {
     });
 
     logger.debug('token: path=%s', accessTokenUrl);
-    logger.debug('token: body=%s', body);
+    logger.debug('token: body=%o', body);
     logger.debug('token: headers=%o', headers);
     let response: Response;
     try {

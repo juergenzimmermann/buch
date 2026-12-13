@@ -69,7 +69,7 @@ export const selectById = span('repository:selectById')(async (
         .where(eq(buchTable.id, id))
         .limit(1);
 
-    logger.debug('selectById: row=%s', row);
+    logger.debug({ row }, 'selectById');
     return row;
 });
 
@@ -168,7 +168,7 @@ export const selectAll = async (
     const [countJson] = await db.select({ count: count() }).from(buchTable);
     const totalElements = countJson?.count ?? 0;
 
-    logger.debug('selectAll: totalElements=%s', totalElements);
+    logger.debug('selectAll: totalElements=%d', totalElements);
     logger.debug('selectAll: rows=%o', rows);
     return { rows, totalElements };
 };
@@ -186,7 +186,7 @@ export const select = async (
 ): Promise<
     Readonly<{ rows: BuchMitTitelSelect[]; totalElements: number | undefined } | undefined>
 > => {
-    logger.debug('select: suchparameter=%s, pageable=%o', JSON.stringify(suchparameter), pageable);
+    logger.debug('select: suchparameter=%o, pageable=%o', suchparameter, pageable);
 
     // Keine Suchparameter?
     const keys = Object.keys(suchparameter);
