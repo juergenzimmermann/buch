@@ -51,8 +51,7 @@ services:
     hostname: tempo
     container_name: tempo
     healthcheck:
-      # https://grafana.com/docs/tempo/latest/set-up-for-tracing/setup-tempo/command-line-flags
-      test: ["CMD", "/tempo", "--health"]
+      test: ["CMD", "/usr/bin/tempo", "--health"]
       interval: 30s
       timeout: 5s
       retries: 2

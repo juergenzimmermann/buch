@@ -41,8 +41,8 @@ include:
 # https://docs.docker.com/reference/compose-file/services
 services:
   buch:
-    image: juergenzimmermann/buch:2027.4.1-hardened
-    #image: juergenzimmermann/buch:2027.4.1-trixie
+    #image: juergenzimmermann/buch:2027.4.1-hardened
+    image: juergenzimmermann/buch:2027.4.1-trixie
     #image: juergenzimmermann/buch:2027.4.1-alpine
     #image: juergenzimmermann/buch:2027.4.1-bun
     #entrypoint: ["/bin/bash", "-c", "echo 'Container als bash gestartet.' && sleep infinity"]
@@ -55,6 +55,8 @@ services:
       mail:
         condition: service_healthy
       keycloak:
+        condition: service_healthy
+      tempo:
         condition: service_healthy
 
     ports:
