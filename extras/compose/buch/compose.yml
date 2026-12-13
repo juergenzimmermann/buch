@@ -77,8 +77,7 @@ services:
         read_only: true
     networks: [acme-network]
     env_file: .env
-    # generierter Rechnername, damit die Abfrage bzgl. Docker funktioniert
-    #hostname: buch
+    hostname: buch
     cap_drop: [ALL]
     deploy:
       resources:

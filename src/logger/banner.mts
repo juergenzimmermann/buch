@@ -39,7 +39,7 @@ export const banner = async () => {
     const text = await figlet.text('buch 2027.4.1');
     console.log(text);
 
-    const isContainer = /[0-9a-f]{12}/u.exec(host) ?? false;
+    const isContainer = host === 'buch';
 
     if (runtime === 'Bun') {
         const Bun = await import('bun');

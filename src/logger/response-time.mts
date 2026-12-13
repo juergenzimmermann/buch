@@ -32,7 +32,13 @@ const { hasTemporal } = server;
  */
 // https://hono.dev/docs/guides/middleware
 export const responseTime = defineMiddleware(async (c: Context, next: Next) => {
-    if ((level !== 'debug' && level !== 'trace') || c.req.url.endsWith('/metrics')) {
+    const { url } = c.req;
+    if (
+        (level !== 'debug' && level !== 'trace') ||
+        url.endsWith('/metrics') ||
+        url.endsWith('/api/live/ws') ||
+        url.endsWith('/api/login/ping')
+    ) {
         return await next();
     }
 

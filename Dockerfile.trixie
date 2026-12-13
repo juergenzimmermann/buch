@@ -119,7 +119,8 @@ RUN --mount=type=bind,source=package.json,target=package.json \
   --mount=type=cache,target=/root/.pnpm <<EOF
 
   set -eux
-  pnpm i --prod
+  # "Virtual Store" bleibt in node_modules/.pnpm
+  pnpm i --prod --config.virtual-store-type=project
 EOF
 
 # ------------------------------------------------------------------------------
