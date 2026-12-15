@@ -42,7 +42,7 @@ const logger = getLogger('buch-write-router');
 // =============================================================================
 // N e u a n l e g e n
 // =============================================================================
-router.post('/', rolesRequired('admin', 'user'), async (c) => {
+router.post('', rolesRequired('admin', 'user'), async (c) => {
     let requestBody: unknown;
     try {
         requestBody = await c.req.json();

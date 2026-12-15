@@ -87,7 +87,7 @@ router.get('/:id', (c) =>
 // =============================================================================
 // S u c h e   m i t   Q u e r y - P a r a m e t e r
 // =============================================================================
-router.get('/', async (c) => {
+router.get('', async (c) => {
     const { req } = c;
     const accept = req.header('Accept')?.toLowerCase() ?? '*/*';
     // (Un)named capture groups ab ES2018
@@ -115,7 +115,7 @@ router.get('/', async (c) => {
 // S u c h e   m i t   Q U E R Y  -  M e t h o d e
 // =============================================================================
 // https://www.rfc-editor.org/rfc/rfc10008.html
-router.query('/', async (c) => {
+router.query('', async (c) => {
     const { req } = c;
     let requestBody: unknown;
     try {
