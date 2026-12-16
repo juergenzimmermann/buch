@@ -33,6 +33,7 @@ import { paths } from './config/paths.mts';
 import { requestLogger } from './logger/request-logger.mts';
 import { responseTime } from './logger/response-time.mts';
 import { router } from './buch/router/buch-router.mts';
+import { router as sampleRouter } from './buch/router/sample-router.mts';
 import { secureHeaders } from 'hono/secure-headers';
 import { showRoutes } from 'hono/dev';
 import { traceRequests } from './config/otel.mts';
@@ -84,6 +85,7 @@ app.route(paths.auth, authRouter);
 // Yoga baut eine Hono-App mit Basispfad "/graphql"
 app.route('/', graphqlApp);
 app.route('/metrics', prometheusRouter);
+app.route('/sample', sampleRouter);
 
 // "Top-level await"
 const config = await getConfig();
