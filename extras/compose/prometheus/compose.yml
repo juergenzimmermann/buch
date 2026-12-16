@@ -32,7 +32,7 @@
 ---
 services:
   prometheus:
-    image: dhi.io/prometheus:3.16.0-debian13
+    image: dhi.io/prometheus:3.17.0-debian13
     # https://prometheus.io/docs/prometheus/3.16/configuration/https
     # https://prometheus.io/docs/guides/tls-encryption
     command:
@@ -57,7 +57,15 @@ services:
     # https://linux.die.net/man/7/capabilities
     cap_drop: [ALL]
     healthcheck:
-      test: ["CMD", "wget", "--no-check-certificate", "--spider", "-q", "https://localhost:9090/-/ready"]
+      test:
+        [
+          "CMD",
+          "wget",
+          "--no-check-certificate",
+          "--spider",
+          "-q",
+          "https://localhost:9090/-/ready",
+        ]
       interval: 30s
       timeout: 5s
       retries: 3
