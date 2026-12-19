@@ -53,6 +53,11 @@ gestartet:
 
 ## Überprüfung
 
+Ob der _Docker Container_ mit _Grafana Tempo_ "healthy" ist kann in einer weiteren
+Shell mit `docker inspect --format '{{.State.Health.Status}}' tempo` geprüft
+werden, wobei man im Verzeichnis `extras\compose\tempo` oder  `extras\compose\buch`
+sein muss.
+
 Mit der URL `http://localhost:3200/ready` kann man die _Readiness_ überprüfen,
 und mit `http://localhost:3200/metrics` kann man sich die Metriken anzeigen lassen,
 wenn im laufenden Betrieb Requests vom eigenen Server verarbeitet werden.

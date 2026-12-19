@@ -34,7 +34,8 @@ den privaten Schlüssel und das Zertifikat für _HTTPS_ zu speichern:
 Danach werden die Konfigurationsdateien für _HTTPS_ in das _Named Volume_ kopiert:
 
 ```shell
-    docker run --rm -v prometheus_https:/prometheus_https -v /web.yml:/source/web.yml:ro `
+    cd extras\compose\prometheus
+    docker run --rm -v prometheus_https:/prometheus_https -v ./web.yml:/source/web.yml:ro `
         busybox cp /source/web.yml /prometheus_https/web.yml
     docker run --rm -v prometheus_https:/prometheus_https -v ./certificate.crt:/source/certificate.crt:ro `
         busybox cp /source/certificate.crt /prometheus_https/certificate.crt
@@ -50,7 +51,9 @@ Requests zur Emulation von Last produziert man z.B. mit dem Skript `node scripts
 ## Prometheus als Toolkit für Monitoring
 
 Den Docker Container für _Prometheus_ startet man im Verzeichnis `extras\compose\prometheus` durch
-`docker compose up`.
+`docker compose up`. Ob der _Docker Container_ mit _Prometheus_ "healthy" ist kann in einer weiteren
+Shell mit `docker inspect --format '{{.State.Health.Status}}' prometheus` geprüft
+werden, wobei man ebenfalls im Verzeichnis `extras\compose\prometheus` sein muss.
 
 Mit der URL `http://localhost:9090` gemäß der Konfiguration in `compose.yml` im
 Verzeichnis `extras\compose\prometheus-grafana` kann man nun die Metriken anzeigen,

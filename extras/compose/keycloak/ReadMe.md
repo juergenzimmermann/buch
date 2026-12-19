@@ -128,6 +128,10 @@ gestartet werden:
     docker compose up
 ```
 
+Ob der _Docker Container_ mit _Keycloak_ "healthy" ist kann in einer weiteren
+Shell mit `docker inspect --format '{{.State.Health.Status}}' keycloak` geprüft
+werden, wobei man ebenfalls im Verzeichnis `extras\compose\keycloak` sein muss.
+
 Wenn der Container gestartet ist, läuft er intern mit _HTTP_ und Port `8080` sowie
 mit _HTTPS_ und Port `8443`. In `compose.yml` sind unterhalb von `environment:`
 der temporäre Administrator mit Benutzername und Passwort konfiguriert, und zwar

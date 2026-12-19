@@ -16,6 +16,7 @@
 # Aufruf:   docker compose up
 #
 #           docker inspect keycloak --format '{{json .Config.Env}}'
+#           docker inspect --format '{{.State.Health.Status}}' keycloak
 #           docker exec keycloak /opt/keycloak/bin/kc.sh show-config
 
 # https://github.com/keycloak/keycloak/blob/main/quarkus/runtime/src/main/resources/application.properties

@@ -14,7 +14,8 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 # Aufruf:   docker compose up
-#           docker compose exec db bash -c "cp /init/tls/* /var/lib/postgresql/18/data"
+#           docker compose exec postgres bash -c "cp /init/tls/* /var/lib/postgresql/19/data"
+#           docker inspect --format '{{.State.Health.Status}}' postgres
 #           docker compose down
 
 # https://github.com/compose-spec/compose-spec/blob/master/schema/compose-spec.json

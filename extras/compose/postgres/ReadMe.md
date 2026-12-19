@@ -137,6 +137,10 @@ wieder entfernt werden.
     docker compose up
 ```
 
+Ob der _Docker Container_ mit _PostgreSQL_ "healthy" ist kann in einer weiteren
+Shell mit `docker inspect --format '{{.State.Health.Status}}' postgres` geprüft
+werden, wobei man ebenfalls im Verzeichnis `extras\compose\postgres` sein muss.
+
 In der 2. Shell werden die beiden SQL-Skripte ausgeführt, um zunächst eine neue
 DB `buch` mit dem DB-User `buch`anzulegen. Mit dem 2. Skript wird das Schema
 `buch` mit dem DB-User `buch` als _Owner_ angelegt. Abschließend werden die

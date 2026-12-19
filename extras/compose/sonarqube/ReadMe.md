@@ -25,11 +25,6 @@ Bevor man den _SonarQube_-Server als _Docker_-Container starten kann, müssen
 folgende _Named Volumes_ erstellt werden:
 
 ```shell
-    # Windows
-    cd extras\compose\sonarqube
-    # macOS/Linux:
-    cd extras/compose/sonarqube
-
     docker volume create sq_data
     docker volume create sq_logs
     docker volume create sq_extensions
@@ -39,6 +34,11 @@ Danach wird das `JAR`-Archiv für die statische Codeanalyse von _TypeScript_-Que
 in das Named Volume `sq_extensions` kopiert:
 
 ```shell
+    # Windows
+    cd extras\compose\sonarqube
+    # macOS/Linux:
+    cd extras/compose/sonarqube
+
     docker run --rm -v sq_extensions:/sq_extensions `
         -v "./sonar-javascript-plugin.jar:/source/sonar-javascript-plugin.jar:ro" `
         busybox cp /source/sonar-javascript-plugin.jar /sq_extensions/sonar-javascript-plugin.jar

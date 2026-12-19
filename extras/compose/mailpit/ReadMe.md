@@ -39,6 +39,10 @@ abgespeichert.
     docker compose up
 ```
 
+Ob der _Docker Container_ mit _Mailpit_ "healthy" ist kann in einer weiteren
+Shell mit `docker inspect --format '{{.State.Health.Status}}' mailpit` geprüft
+werden, wobei man ebenfalls im Verzeichnis `extras\compose\mailpit` sein muss.
+
 ## Netshoot als Mailclient
 
 Zunächst wird in einer 2. PowerShell oder Bash ein Docker Container mit _Netshoot_

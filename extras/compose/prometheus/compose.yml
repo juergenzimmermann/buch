@@ -24,6 +24,7 @@
 #                   docker cp prometheus-inspect:/etc/passwd ./passwd
 #                   docker cp prometheus-inspect:/etc/group ./group
 #                   docker rm grafana-inspect
+#           docker inspect --format '{{.State.Health.Status}}' prometheus
 #           docker inspect prometheus --format '{{json .Mounts}}'
 #           docker compose down
 
@@ -60,11 +61,11 @@ services:
       test:
         [
           "CMD",
-          "wget",
-          "--no-check-certificate",
-          "--spider",
-          "-q",
-          "https://localhost:9090/-/ready",
+          "promtool",
+          "check",
+          "ready",
+          "--url=https://localhost:9090",
+          "--http.config.file=/etc/prometheus/https/promtool-http.yml",
         ]
       interval: 30s
       timeout: 5s
