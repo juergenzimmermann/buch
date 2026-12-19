@@ -86,6 +86,34 @@ const logPayload = (responseBody: unknown) => {
     logger.debug('logPayload: roles=%o', roles);
 };
 
+const isOidcTokenType = (value: unknown): value is OidcTokenType => {
+    logger.debug('isOidcTokenType: username=%s', value);
+    if (typeof value !== 'object' || value === null) {
+        return false;
+    }
+
+    const result =
+        'access_token' in value &&
+        typeof value.access_token === 'string' &&
+        'expires_in' in value &&
+        typeof value.expires_in === 'number' &&
+        'refresh_token' in value &&
+        typeof value.refresh_token === 'string' &&
+        'refresh_expires_in' in value &&
+        typeof value.refresh_expires_in === 'number' &&
+        'token_type' in value &&
+        value.token_type === 'Bearer' &&
+        'not-before-policy' in value &&
+        typeof value['not-before-policy'] === 'number' &&
+        'session_state' in value &&
+        typeof value.session_state === 'string' &&
+        'scope' in value &&
+        value.scope === 'email profile';
+
+    logger.debug('isOidcTokenType: result=%s', result);
+    return result;
+};
+
 /**
  * Token zu _username_ und _password_ ermitteln.
  *
@@ -135,7 +163,11 @@ export const token = async ({
     }
 
     const responseBody = await response.json();
-    // TODO check OidcTokenType
+    if (!isOidcTokenType(responseBody)) {
+        logger.warn('Ungueltige Response von Keycloak');
+        return;
+    }
+
     logPayload(responseBody);
     logger.debug('token: responseBody=%o', responseBody);
     return responseBody;
