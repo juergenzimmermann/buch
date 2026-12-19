@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+// ggf. openid-client https://github.com/panva/openid-client
+
 import { getConfig } from '../config/config.mts';
 import { getLogger } from '../logger/logger.mts';
 
@@ -30,6 +32,20 @@ const POST = 'POST';
 export type TokenData = {
     readonly username: string | undefined;
     readonly password: string | undefined;
+};
+
+/**
+ * Typedefinition für Response-Body für `/realms/${realm}/protocol/openid-connect/token`.
+ */
+export type OidcTokenType = {
+    readonly access_token: string;
+    readonly expires_in: number;
+    readonly refresh_token: string;
+    readonly refresh_expires_in: number;
+    readonly token_type: 'Bearer';
+    readonly 'not-before-policy': number;
+    readonly session_state: string;
+    readonly scope: 'email profile';
 };
 
 const headers: Headers = new Headers();
@@ -70,7 +86,17 @@ const logPayload = (responseBody: unknown) => {
     logger.debug('logPayload: roles=%o', roles);
 };
 
-export const token = async ({ username, password }: TokenData) => {
+/**
+ * Token zu _username_ und _password_ ermitteln.
+ *
+ * @param username Username
+ * @param password Passwort
+ * @returns JSON-Datensatz mit Access- und Refresh-Token sowie Expiration
+ */
+export const token = async ({
+    username,
+    password,
+}: TokenData): Promise<OidcTokenType | undefined> => {
     logger.debug('token: username=%s', username);
     if (typeof username !== 'string' || typeof password !== 'string') {
         return;
@@ -88,8 +114,6 @@ export const token = async ({ username, password }: TokenData) => {
     });
 
     logger.debug('token: path=%s', accessTokenUrl);
-    logger.debug('token: body=%o', body);
-    logger.debug('token: headers=%o', headers);
     let response: Response;
     try {
         response = await fetch(accessTokenUrl, {
@@ -111,6 +135,7 @@ export const token = async ({ username, password }: TokenData) => {
     }
 
     const responseBody = await response.json();
+    // TODO check OidcTokenType
     logPayload(responseBody);
     logger.debug('token: responseBody=%o', responseBody);
     return responseBody;
