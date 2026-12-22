@@ -49,9 +49,12 @@ port = 8843
 #clientId = "javascript-client"
 #clientSecret = <CLIENT_SECRET in .env>
 #httpsJKS = true
-hostJKS = "localhost"
-portJKS = 8843
 #audience = ["account"]
+
+[keycloak.jwkset]
+#https = true
+host = "localhost"
+port = 8843
 
 [mail]
 #enabled = false

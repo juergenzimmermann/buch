@@ -118,11 +118,14 @@ const ConfigSchema = z.object({
                     process.env['CLIENT_SECRET']?.replace(/^CLIENT_SECRET=/u, '') ??
                     'FEHLER: CLIENT_SECRET in .env setzen',
             ),
-        httpsJKS: z.boolean().default(true),
-        hostJKS: z.string().default('keycloak'),
-        // oxlint-disable-next-line no-magic-numbers
-        portJKS: z.number().int().min(1).max(65535).default(8443),
         audience: z.array(z.string()).default(['account']),
+
+        jwkset: z.object({
+            https: z.boolean().default(true),
+            host: z.string().default('keycloak'),
+            // oxlint-disable-next-line no-magic-numbers
+            port: z.number().int().min(1).max(65535).default(8443),
+        }),
     }),
 
     mail: z.object({

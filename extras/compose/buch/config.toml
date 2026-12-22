@@ -54,10 +54,12 @@ port = 8443
 # siehe Keycloak Menuepunkt "Clients" > Tab "Clients list" > Spalte "Client ID"
 #clientId = "javascript-client"
 #clientSecret = <CLIENT_SECRET in .env>
-#httpsJKS = true
-#hostJKS = "keycloak"
-#portJKS = 8443
 #audience = ["account"]
+
+[keycloak.jwkset]
+#https = true
+#host = "keycloak"
+#port = 8443
 
 [mail]
 #enabled = false
