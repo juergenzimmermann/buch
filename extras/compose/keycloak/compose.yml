@@ -30,7 +30,7 @@ include: [../postgres/compose.yml]
 
 services:
   keycloak:
-    image: dhi.io/keycloak:26.8.3-debian13
+    image: dhi.io/keycloak:26.8.4-debian13
     # /opt/keycloak/bin/kc.sh
     # --help
     #command: ["start"]
