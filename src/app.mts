@@ -16,7 +16,6 @@
 
 import { type Context, Hono, type Next } from 'hono';
 import { router as prometheusRouter, trackMetrics } from './config/prometheus.mts';
-import { router as authRouter } from './security/auth-router.mts';
 import { router as buchFileRouter } from './buch/router/buch-file-router.mts';
 import { router as buchWriteRouter } from './buch/router/buch-write-router.mts';
 import { compress } from 'hono/compress';
@@ -81,7 +80,6 @@ app.route(paths.rest, router);
 app.route(paths.rest, buchWriteRouter);
 app.route(paths.rest, buchFileRouter);
 app.route(paths.health, healthRouter);
-app.route(paths.auth, authRouter);
 // Yoga baut eine Hono-App mit Basispfad "/graphql"
 app.route('/', graphqlApp);
 app.route('/metrics', prometheusRouter);

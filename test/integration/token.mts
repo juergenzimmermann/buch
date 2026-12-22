@@ -14,31 +14,46 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import axios, { type AxiosResponse, HttpStatusCode } from 'axios';
-import { baseURL, tokenPath } from '../constants.mts';
+import { getTestConfig } from './test-config.mts';
 
-const tokenURL = `${baseURL}${tokenPath}`;
+const testConfig = await getTestConfig();
+const { clientId, clientSecret, host, https, port, realm } = testConfig.keycloak;
+
+const schema = https ? 'https' : 'http';
+const accessTokenUrl = `${schema}://${host}:${port}/realms/${realm}/protocol/openid-connect/token`;
+const headers = { 'Content-Type': 'application/x-www-form-urlencoded' };
 
 // "Accept: APPLICATION_JSON" ist default https://axios.rest/pages/advanced/request-config.html#headers
-const client = axios.create({
-    baseURL: tokenURL,
+const keycloakClient = axios.create({
+    baseURL: accessTokenUrl,
+    headers,
     httpVersion: 2,
     validateStatus: () => true,
 });
 
 export const getToken = async ({ username, password }: { username: string; password: string }) => {
-    const body = {
+    // https://www.keycloak.org/docs-api/latest/rest-api
+    // https://stackoverflow.com/questions/62683482/keycloak-rest-api-call-to-get-access-token-of-a-user-through-admin-username-and
+    // https://stackoverflow.com/questions/65714161/keycloak-generate-access-token-for-a-user-with-keycloak-admin
+    const body = new URLSearchParams({
         username,
         password,
-    };
+        grant_type: 'password',
+        client_id: clientId,
+        client_secret: clientSecret,
+    });
 
-    const { data, status }: AxiosResponse<{ access_token: string }> = await client.query('', body);
+    const { data, status }: AxiosResponse<{ access_token: string }> = await keycloakClient.post(
+        '',
+        body,
+    );
 
     if (
         status !== HttpStatusCode.Ok ||
         data.access_token === undefined ||
         typeof data.access_token !== 'string'
     ) {
-        console.error(`!!!tokenURL=${tokenURL}`);
+        console.error(`!!!accessTokenUrl=${accessTokenUrl}`);
         console.error(`!!!username=${username}, password=${password}`);
         console.error(`!!!status=${status}`);
         console.error('!!!body=%j', data);

@@ -19,15 +19,18 @@ import { JOSEError } from 'jose/errors';
 import { getConfig } from '../../config/config.mts';
 import { getLogger } from '../../logger/logger.mts';
 
+const logger = getLogger('graphql/roles-required');
+
 const config = await getConfig();
-const { audience, clientId, host, https, port, realm } = config.keycloak;
+const { audience, clientId, host, https, jwkset, port, realm } = config.keycloak;
 const schema = https ? 'https' : 'http';
 const issuer = `${schema}://${host}:${port}/realms/${realm}`;
-const jwksUri = `${issuer}/protocol/openid-connect/certs`;
-const jwks = createRemoteJWKSet(new URL(jwksUri));
-const algorithms = ['RS256'];
 
-const logger = getLogger('graphql/roles-required');
+const schemaJwkSet = jwkset.https ? 'https' : 'http';
+const jwkSetUrl = `${schemaJwkSet}://${jwkset.host}:${jwkset.port}/realms/${realm}/protocol/openid-connect/certs`;
+logger.debug('jwkSetUrl=%s', jwkSetUrl);
+const jwks = createRemoteJWKSet(new URL(jwkSetUrl));
+const algorithms = ['RS256'];
 
 // Token aus dem Request Header extrahieren
 const getToken = (headers: Headers) => {

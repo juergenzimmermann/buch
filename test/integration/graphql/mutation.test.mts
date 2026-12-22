@@ -20,7 +20,7 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { type ErrorsType } from './query.test.mts';
 import { type GraphQLQuery } from './graphql.mts';
 import { client } from './client.mts';
-import { getToken } from './token.mts';
+import { getToken } from '../token.mts';
 
 // -----------------------------------------------------------------------------
 // T e s t d a t e n

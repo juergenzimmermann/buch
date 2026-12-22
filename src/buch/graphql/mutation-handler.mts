@@ -31,7 +31,6 @@ import { deleteFn, insert, update } from '../service/buch-write-service.mts';
 import { GraphQLError } from 'graphql';
 import { NotFoundError } from '../service/errors.mts';
 import { getLogger } from '../../logger/logger.mts';
-import { token } from '../../security/keycloak-service.mts';
 
 const logger = getLogger('mutation-handler');
 
@@ -160,27 +159,4 @@ export const deleteHandler = async (id: ID) => {
     const success = await deleteFn(toNumber(id));
     const payload: DeletePayload = { success };
     return payload;
-};
-
-// -----------------------------------------------------------------------------
-// S e c u r i t y
-// -----------------------------------------------------------------------------
-export const tokenHandler = async ({
-    username,
-    password,
-}: {
-    username: string;
-    password: string;
-}) => {
-    logger.debug('tokenHandler: username=%s', username);
-    const tokenResult = await token({ username, password });
-    if (tokenResult === undefined) {
-        throw new GraphQLError('Fehler bei username und/oder Passwort', {
-            extensions: {
-                code: 'BAD_USER_INPUT',
-            },
-        });
-    }
-    logger.debug('tokenHandler: tokenResult=%o', tokenResult);
-    return tokenResult;
 };

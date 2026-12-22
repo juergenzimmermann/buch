@@ -20,7 +20,7 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { type BuchNeuType } from '../../../src/buch/validation/buch-validation.mts';
 import { type ProblemDetails } from '../../../src/problem-details.mts';
 import { client } from './client.mts';
-import { getToken } from './token.mts';
+import { getToken } from '../token.mts';
 import { idPattern } from '../../../src/buch/router/create-base-url.mts';
 
 // -----------------------------------------------------------------------------

@@ -42,14 +42,8 @@ log = true
 
 [keycloak]
 #https = true
-
-# Integrationstests mit z.B. Vitest
-host = "keycloak"
-port = 8443
-# Bruno
-#host = "localhost"
-#port = 8843
-
+host = "localhost"
+port = 8843
 #realm = "javascript"
 # siehe Keycloak Menuepunkt "Clients" > Tab "Clients list" > Spalte "Client ID"
 #clientId = "javascript-client"

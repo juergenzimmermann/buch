@@ -1,7 +1,7 @@
 info:
   name: Neuanlegen OAuth 2
   type: folder
-  seq: 5
+  seq: 4
 
 request:
   auth:

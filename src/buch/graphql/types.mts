@@ -202,13 +202,3 @@ export type UpdatePayload = {
 export type DeletePayload = {
     readonly success: boolean;
 };
-
-// -----------------------------------------------------------------------------
-// S e c u r i t y
-// -----------------------------------------------------------------------------
-export type TokenPayload = {
-    readonly access_token: string;
-    readonly expires_in: Int;
-    readonly refresh_token: string;
-    readonly xpires_in: Int;
-};

@@ -17,7 +17,7 @@ import { AxiosHeaders, HttpStatusCode } from 'axios';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { BEARER } from '../constants.mts';
 import { client } from './client.mts';
-import { getToken } from './token.mts';
+import { getToken } from '../token.mts';
 
 // -----------------------------------------------------------------------------
 // T e s t d a t e n

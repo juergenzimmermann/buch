@@ -14,7 +14,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import { getConfig } from '../../src/config/config.mts';
-import { paths } from '../../src/config/paths.mts';
+import { getTestConfig } from './test-config.mts';
 
 const config = await getConfig();
 const { host, port } = config.server;
@@ -22,8 +22,6 @@ const { host, port } = config.server;
 export const baseURL = `https://${host}:${port}`;
 export const restURL = `${baseURL}/rest`;
 export const graphqlURL = `${baseURL}/graphql`;
-
-export const tokenPath = `${paths.auth}${paths.token}`;
 
 export const CONTENT_TYPE = 'content-type';
 export const LOCATION = 'location';
@@ -33,7 +31,7 @@ export const IF_MATCH = 'If-Match';
 export const GRAPHQL_RESPONSE_JSON = 'application/graphql-response+json';
 export const BEARER = 'Bearer';
 
-const MAILSERVER_HOST = 'localhost';
-const MAILSERVER_PORT = 8025;
-export const MAILSERVER_BASE_URL = `http://${MAILSERVER_HOST}:${MAILSERVER_PORT}/api/v1`;
-export const MAILSERVER_TIMEOUT = 2_000;
+const testConfig = await getTestConfig();
+const { mail } = testConfig;
+export const MAILSERVER_BASE_URL = `http://${mail.host}:${mail.port}/api/v1`;
+export const MAILSERVER_TIMEOUT = mail.timeout;

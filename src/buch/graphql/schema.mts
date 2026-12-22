@@ -28,8 +28,6 @@ export const typeDefs = /* GraphQL */ `
         create(input: BuchNeuInput!): CreatePayload!
         update(input: BuchUpdateInput!): UpdatePayload
         delete(id: ID!): DeletePayload
-        # Mutation, wenn z.B. der Login-Zeitpunkt gespeichert wird
-        token(username: String!, password: String!): TokenPayload
     }
 
     "Datenschema zu einem Buch, das gelesen wird"
@@ -67,14 +65,6 @@ export const typeDefs = /* GraphQL */ `
     "Flag, ob das Loeschen durchgefuehrt wurde"
     type DeletePayload {
         success: Boolean
-    }
-
-    "Access- und Refresh-Token einschliesslich Ablauf-Zeitstempel"
-    type TokenPayload {
-        access_token: String!
-        expires_in: Int!
-        refresh_token: String!
-        refresh_expires_in: Int!
     }
 
     "Suchparameter für Bücher"

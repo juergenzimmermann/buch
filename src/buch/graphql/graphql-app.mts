@@ -27,7 +27,7 @@ import {
     type SuchParameterInput,
 } from './types.mts';
 import { buchHandler, buecherHandler } from './query-handler.mts';
-import { createHandler, deleteHandler, tokenHandler, updateHandler } from './mutation-handler.mts';
+import { createHandler, deleteHandler, updateHandler } from './mutation-handler.mts';
 import { createSchema, createYoga } from 'graphql-yoga';
 import { Hono } from 'hono';
 import { getConfig } from '../../config/config.mts';
@@ -69,8 +69,6 @@ const resolvers = {
             await rolesRequired(request, 'admin');
             return deleteHandler(id);
         },
-        token: (_: unknown, { username, password }: { username: string; password: string }) =>
-            tokenHandler({ username, password }),
     },
 };
 
