@@ -19,7 +19,13 @@ import { type AxiosResponse } from 'axios';
 import { type GraphQLQuery } from './graphql.mts';
 import { client } from './client.mts';
 
-export const getToken = async (username: string, password: string): Promise<string> => {
+export const getToken = async ({
+    username,
+    password,
+}: {
+    username: string;
+    password: string;
+}): Promise<string> => {
     const query: GraphQLQuery = {
         query: `
             mutation {

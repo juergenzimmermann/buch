@@ -54,8 +54,8 @@ describe('GraphQL Mutations', () => {
     let tokenUser: string;
 
     beforeAll(async () => {
-        token = await getToken('admin', 'p');
-        tokenUser = await getToken('user', 'p');
+        token = await getToken({ username: 'admin', password: 'p' });
+        tokenUser = await getToken({ username: 'user', password: 'p' });
     });
 
     // -------------------------------------------------------------------------

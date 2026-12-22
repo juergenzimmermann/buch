@@ -13,7 +13,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-import axios, { type AxiosResponse } from 'axios';
+import axios, { type AxiosResponse, HttpStatusCode } from 'axios';
 import { baseURL, tokenPath } from '../constants.mts';
 
 const tokenURL = `${baseURL}${tokenPath}`;
@@ -25,7 +25,7 @@ const client = axios.create({
     validateStatus: () => true,
 });
 
-export const getToken = async (username: string, password: string) => {
+export const getToken = async ({ username, password }: { username: string; password: string }) => {
     const body = {
         username,
         password,
@@ -34,7 +34,7 @@ export const getToken = async (username: string, password: string) => {
     const { data, status }: AxiosResponse<{ access_token: string }> = await client.query('', body);
 
     if (
-        status !== 200 ||
+        status !== HttpStatusCode.Ok ||
         data.access_token === undefined ||
         typeof data.access_token !== 'string'
     ) {

@@ -90,7 +90,7 @@ describe('POST /rest', () => {
     let token: string;
 
     beforeAll(async () => {
-        token = await getToken('admin', 'p');
+        token = await getToken({ username: 'admin', password: 'p' });
 
         webClientMailserver = axios.create({
             baseURL: MAILSERVER_BASE_URL,
