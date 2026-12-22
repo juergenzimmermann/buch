@@ -39,8 +39,6 @@ export const banner = async () => {
     const text = await figlet.text('buch 2027.4.1');
     console.log(text);
 
-    const isContainer = host === 'buch';
-
     if (runtime === 'Bun') {
         const Bun = await import('bun');
         logger.info('Bun: %s', Bun.version);
@@ -53,10 +51,4 @@ export const banner = async () => {
     logger.info('Port: %d', port);
     logger.info('Betriebssystem: %s (%s)', type(), release());
     logger.info('Username: %s', userInfo().username);
-    logger.info('Docker Container: %s', isContainer);
-    if (isContainer) {
-        logger.debug(
-            '!!! Container: Bruno nicht nutzbar mit Tokens, da iss=https://localhost:8843/realms/javascript !!!',
-        );
-    }
 };

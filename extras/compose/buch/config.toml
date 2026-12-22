@@ -42,12 +42,15 @@ log = true
 
 [keycloak]
 #https = true
-#host = "keycloak"
-#port = 8443
+host = "localhost"
+port = 8843
 #realm = "javascript"
 # siehe Keycloak Menuepunkt "Clients" > Tab "Clients list" > Spalte "Client ID"
 #clientId = "javascript-client"
 #clientSecret = <CLIENT_SECRET in .env>
+#httpsJKS = true
+#hostJKS = "keycloak"
+#portJKS = 8443
 #audience = ["account"]
 
 [mail]
