@@ -202,13 +202,13 @@ snapshots:
 				"c12": "4.0.0-rc.4",
 				"dotenv": "18.0.10",
 				"drizzle-orm": "1.0.0-rc.6",
-				"figlet": "1.13.0",
+				"figlet": "1.13.1",
 				"graphql": "17.1.0",
 				"graphql-yoga": "6.2.0",
-				"hono": "5.0.4",
+				"hono": "5.0.5",
 				"isbn3": "2.0.14",
 				"jose": "6.3.1",
-				"nodemailer": "10.6.10",
+				"nodemailer": "11.1.0",
 				"pg": "8.23.1",
 				"pino": "10.4.0",
 				"pino-pretty": "13.2.0",
@@ -812,7 +812,7 @@ snapshots:
 				},
 				"hono": {
 					"specifier": "^4 || ^5.0.0-0",
-					"version": "5.0.4",
+					"version": "5.0.5",
 				},
 			},
 		},
@@ -3709,8 +3709,8 @@ snapshots:
 			"integrity": "sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==",
 		},
 
-		"figlet@1.13.0": {
-			"integrity": "sha512-gtv594/YXiGqBNyxnz7OcJkFwJ8VHv8nKPQpg6lKNvkAj3tBVI5rP+sapaTQ96EsBl063MNZMGwCjB80ymcnXA==",
+		"figlet@1.13.1": {
+			"integrity": "sha512-phF8skzn6b5jMUtb9Tj1gtEyxUpyaVn5sN09NQbz1wmwDczKLPYplaMwzFk5RIhs18zHHWwob6VqAh4Q5OXKQg==",
 			"engines": {"node": ">= 17.0.0"},
 			"hasBin": true,
 			"dependencies": {
@@ -3936,8 +3936,8 @@ snapshots:
 			"integrity": "sha512-7xgomUX6ADmcYzFik0HzAxh/73YlKR9bmFzf51CZwR+b6YtzU2m0u49hQCqV6SvlqIqsaxovfwdvbnsw3b/zpg==",
 		},
 
-		"hono@5.0.4": {
-			"integrity": "sha512-W/f29eDpgufXaNC7fciTRv5kWzK8clsJ5a6iK2qqqFA/z+t+Px7XkzV57TTwwOPLZEi2eCzYBEePyJ/vHQQ4nQ==",
+		"hono@5.0.5": {
+			"integrity": "sha512-mvf36xYOsOlniL5LK7y1wyFKoF3YjoMDn82/IXNgTsYy9XXkpgr3/sfasrgo+ezNMwFjdS9uTOIjiHvtSztumw==",
 			"engines": {"node": ">=22.12.0"},
 		},
 
@@ -4327,8 +4327,8 @@ snapshots:
 			"integrity": "sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw==",
 		},
 
-		"nodemailer@10.6.10": {
-			"integrity": "sha512-/KBL4vgOhNpd+PHMs/OgZlRE/wcuMi1yQGqL4vewNNqmDxmnHF4QIx7fTdNEOsTpF/HWQPFVvuekno2YQNfA2Q==",
+		"nodemailer@11.1.0": {
+			"integrity": "sha512-Bg69Z1Pb+k6fYoeoyJsNLmRWflW+sINpDq8+Ad5QDyEOT32qk/NpH6elDIqkrcEe7PHLrlRN+RJZp6z0nDFN0w==",
 			"engines": {"node": ">=20.0.0"},
 		},
 
