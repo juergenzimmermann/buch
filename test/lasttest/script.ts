@@ -16,19 +16,29 @@
 // You should have received a copy of the GNU General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+import { TLS_1_3, get, post, query } from 'k6/http'; // DevSkim: ignore DS440000
 import { type BuchNeuType } from '../../src/buch/validation/buch-validation.mts';
 import { type Options } from 'k6/options';
 // @ts-expect-error https://github.com/grafana/k6-jslib-testing
 import { expect } from 'https://jslib.k6.io/k6-testing/0.6.1/index.js';
 import { generateISBN } from './isbn_generate.ts';
-import http from 'k6/http';
 import { sleep } from 'k6';
 
 const baseUrl = 'https://localhost:3000';
 const restUrl = `${baseUrl}/rest`;
 const graphqlUrl = `${baseUrl}/graphql`;
-const tokenUrl = `${baseUrl}/auth/token`;
 const dbPopulateUrl = `${baseUrl}/dev/db_populate`;
+
+const tokenUrl = 'https://localhost:8843/realms/javascript/protocol/openid-connect/token';
+const headerformUrlencoded = { 'Content-Type': 'application/x-www-form-urlencoded' };
+const clientSecret = __ENV['CLIENT_SECRET'];
+if (!clientSecret) {
+    throw new Error('CLIENT_SECRET is not set');
+}
+
+const tlsDir = '../../src/config/tls';
+const cert = open(`${tlsDir}/certificate.crt`);
+const key = open(`${tlsDir}/key.pem`);
 
 const ids = [1, 20, 30, 40, 50, 60, 70, 80, 90];
 const titelArray = ['a', 'l', 't', 'i', 'v'];
@@ -66,30 +76,23 @@ const neuesBuch: Omit<BuchNeuType, 'datum'> & {
     ],
 };
 
-const tlsDir = '../../src/config/tls';
-const cert = open(`${tlsDir}/certificate.crt`);
-const key = open(`${tlsDir}/key.pem`);
-
 // https://grafana.com/docs/k6/latest/using-k6/test-lifecycle
 export function setup() {
-    const body = {
-        username: 'admin',
-        password: 'p',
-    };
-    const tokenResponse = http.query<'text'>(tokenUrl, JSON.stringify(body));
+    const tokenInput = `username=admin&password=p&grant_type=password&client_id=javascript-client&client_secret=${clientSecret}`;
+    const { status, body } = post<'text'>(tokenUrl, tokenInput, {
+        headers: headerformUrlencoded,
+    });
 
     let token: string;
-    if (tokenResponse.status === 200) {
-        token = JSON.parse(tokenResponse.body).access_token;
+    if (status === 200) {
+        token = JSON.parse(body).access_token;
         console.log(`token=${token}`);
     } else {
-        throw new Error(
-            `setup fuer adminToken: status=${tokenResponse.status}, body=${tokenResponse.body}`,
-        );
+        throw new Error(`setup fuer adminToken: status=${status}, body=${body}`);
     }
 
     const headers = { Authorization: `Bearer ${token}` };
-    const res = http.query(dbPopulateUrl, null, { headers });
+    const res = query(dbPopulateUrl, null, { headers });
     if (res.status === 200) {
         console.log('DB neu geladen');
     } else {
@@ -235,7 +238,7 @@ export const options: Options = {
             key,
         },
     ],
-    tlsVersion: http.TLS_1_3, // DevSkim: ignore DS440000
+    tlsVersion: TLS_1_3, // DevSkim: ignore DS440000
     insecureSkipTLSVerify: true,
 };
 
@@ -246,7 +249,7 @@ export function getById() {
     // https://stackoverflow.com/questions/4550505/getting-a-random-value-from-a-javascript-array
     // alternativ: https://jslib.k6.io und https://grafana.com/docs/k6/latest/javascript-api/jslib/utils
     const id = ids[Math.floor(Math.random() * ids.length)]; // zwischen 0 und 1
-    const response = http.get(`${restUrl}/${id}`);
+    const response = get(`${restUrl}/${id}`);
 
     const { status, headers } = response;
     // expect ab k6 1.2.0
@@ -264,7 +267,7 @@ export function getByIdNotModified() {
     const headers: Record<string, string> = {
         'If-None-Match': '"0"',
     };
-    const response = http.get(`${restUrl}/${id}`, { headers });
+    const response = get(`${restUrl}/${id}`, { headers });
 
     expect(response.status).toBe(304);
     sleep(1);
@@ -273,7 +276,7 @@ export function getByIdNotModified() {
 // GET /rest?title=<value>
 export function getByTitel() {
     const titel = titelArray[Math.floor(Math.random() * titelArray.length)];
-    const response = http.get(`${restUrl}?titel=${titel}`);
+    const response = get(`${restUrl}?titel=${titel}`);
 
     const { status, headers } = response;
     expect(status).toBe(200);
@@ -287,7 +290,7 @@ export function getByTitel() {
 // https://grafana.com/docs/k6/latest/javascript-api/k6-metrics/counter
 export function getByTitelNichtVorhanden() {
     const titel = titelNichtVorhanden[Math.floor(Math.random() * titelNichtVorhanden.length)];
-    const response = http.get(`${restUrl}?titel=${titel}`);
+    const response = get(`${restUrl}?titel=${titel}`);
 
     expect(response.status).toBe(404);
     sleep(1);
@@ -296,7 +299,7 @@ export function getByTitelNichtVorhanden() {
 // GET /rest?isbn=<value>
 export function getByISBN() {
     const isbn = isbns[Math.floor(Math.random() * isbns.length)];
-    const response = http.get(`${restUrl}?isbn=${isbn}`);
+    const response = get(`${restUrl}?isbn=${isbn}`);
 
     const { status, headers } = response;
     expect(status).toBe(200);
@@ -307,7 +310,7 @@ export function getByISBN() {
 // GET /rest?<schlagwort>=true
 export function getBySchlagwort() {
     const schlagwort = schlagwoerter[Math.floor(Math.random() * schlagwoerter.length)];
-    const response = http.get(`${restUrl}?${schlagwort}=true`);
+    const response = get(`${restUrl}?${schlagwort}=true`);
 
     const { status, headers } = response;
     expect(status).toBe(200);
@@ -319,7 +322,7 @@ export function getBySchlagwort() {
 export function queryByTitel() {
     const titel = titelArray[Math.floor(Math.random() * titelArray.length)];
     const body = { titel };
-    const response = http.query(restUrl, JSON.stringify(body));
+    const response = query(restUrl, JSON.stringify(body));
 
     const { status, headers } = response;
     expect(status).toBe(200);
@@ -334,7 +337,7 @@ export function queryByTitel() {
 export function queryByTitelNichtVorhanden() {
     const titel = titelNichtVorhanden[Math.floor(Math.random() * titelNichtVorhanden.length)];
     const body = { titel };
-    const response = http.query(restUrl, JSON.stringify(body));
+    const response = query(restUrl, JSON.stringify(body));
 
     expect(response.status).toBe(404);
     sleep(1);
@@ -344,7 +347,7 @@ export function queryByTitelNichtVorhanden() {
 export function queryByISBN() {
     const isbn = isbns[Math.floor(Math.random() * isbns.length)];
     const body = { isbn };
-    const response = http.query(restUrl, JSON.stringify(body));
+    const response = query(restUrl, JSON.stringify(body));
 
     const { status, headers } = response;
     expect(status).toBe(200);
@@ -359,11 +362,10 @@ export function postBuch() {
     buch['isbn'] = generateISBN();
     buch['schlagwoerter'] = [schlagwort?.toUpperCase() ?? 'N/A'];
 
-    const body = {
-        username: 'admin',
-        password: 'p',
-    };
-    const tokenResponse = http.query<'text'>(tokenUrl, JSON.stringify(body));
+    const tokenInput = `username=admin&password=p&grant_type=password&client_id=javascript-client&client_secret=${clientSecret}`;
+    const tokenResponse = post<'text'>(tokenUrl, tokenInput, {
+        headers: headerformUrlencoded,
+    });
     expect(tokenResponse.status).toBe(200);
     const token = JSON.parse(tokenResponse.body).access_token;
 
@@ -371,7 +373,7 @@ export function postBuch() {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
     };
-    const response = http.post(restUrl, JSON.stringify(buch), {
+    const response = post(restUrl, JSON.stringify(buch), {
         headers: requestHeaders,
     });
 
@@ -407,7 +409,7 @@ export function graphqlQueryBuch() {
     };
     const requestHeaders = { 'Content-Type': 'application/json' };
 
-    const response = http.post(graphqlUrl, JSON.stringify(body), {
+    const response = post(graphqlUrl, JSON.stringify(body), {
         headers: requestHeaders,
     });
 
@@ -437,7 +439,7 @@ export function graphqlQueryBuecher() {
     };
     const requestHeaders = { 'Content-Type': 'application/json' };
 
-    const response = http.post(graphqlUrl, JSON.stringify(body), {
+    const response = post(graphqlUrl, JSON.stringify(body), {
         headers: requestHeaders,
     });
 
@@ -462,7 +464,7 @@ export function graphqlQueryBuecherNichtVorhanden() {
     };
     const headers = { 'Content-Type': 'application/json' };
 
-    const response = http.post(graphqlUrl, JSON.stringify(body), { headers });
+    const response = post(graphqlUrl, JSON.stringify(body), { headers });
 
     expect(response.status).toBe(200);
     sleep(1);

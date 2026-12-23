@@ -20,6 +20,7 @@
   "vitest.nodeEnv": {
     "NODE_TLS_REJECT_UNAUTHORIZED": "0"
   },
+  "pgsql.experimental.languageService": true,
   "workbench.colorCustomizations": {
     "activityBar.activeBackground": "#2f7c47",
     "activityBar.background": "#2f7c47",
