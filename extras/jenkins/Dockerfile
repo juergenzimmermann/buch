@@ -25,7 +25,7 @@
 
 # https://manpages.debian.org/bullseye/apt/apt-get.8.en.html
 
-ARG JENKINS_VERSION=2.595-jdk25
+ARG JENKINS_VERSION=2.596-1-slim-jdk25
 
 FROM jenkins/jenkins:${JENKINS_VERSION}
 
