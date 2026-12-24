@@ -25,15 +25,15 @@ const logger = getLogger('security/roles-required');
 type Rolle = 'admin' | 'user';
 
 const config = await getConfig();
-const { audience, clientId, host, https, jwkset, port, realm } = config.keycloak;
+const { audience, clientId, host, https, jwks, port, realm } = config.keycloak;
 const schema = https ? 'https' : 'http';
 const issuer = `${schema}://${host}:${port}/realms/${realm}`;
-logger.debug('issuer=%s', issuer);
+logger.info('issuer=%s', issuer);
 
-const schemaJwkSet = jwkset.https ? 'https' : 'http';
-const jwkSetUrl = `${schemaJwkSet}://${jwkset.host}:${jwkset.port}/realms/${realm}/protocol/openid-connect/certs`;
-logger.debug('jwkSetUrl=%s', jwkSetUrl);
-const jwks = createRemoteJWKSet(new URL(jwkSetUrl));
+const schemaJwks = jwks.https ? 'https' : 'http';
+const jwksUrl = `${schemaJwks}://${jwks.host}:${jwks.port}/realms/${realm}/protocol/openid-connect/certs`;
+logger.info('jwksUrl=%s', jwksUrl);
+const jwkset = createRemoteJWKSet(new URL(jwksUrl));
 const algorithms = ['RS256'];
 
 // Token aus dem Request Header extrahieren
@@ -52,7 +52,11 @@ const verifyToken = async (token: string) => {
     try {
         // https://github.com/panva/jose/blob/main/docs/jwt/verify/functions/jwtVerify.md
         // iat, exp und nbf werden implizit verifiziert
-        return await jwtVerify(token, jwks, {
+        // JWK = JSON Web Key
+        // JWKS = JSON Web Key Set: Public Keys zur Verifikation der JWTs von Keycloak
+        // https://datatracker.ietf.org/doc/html/rfc7517.txt
+        // https://auth0.com/docs/secure/tokens/json-web-tokens/json-web-key-sets
+        return await jwtVerify(token, jwkset, {
             // siehe Properties innerhalb der Payload des Tokens
             issuer,
             audience,

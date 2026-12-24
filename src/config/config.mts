@@ -120,7 +120,7 @@ const ConfigSchema = z.object({
             ),
         audience: z.array(z.string()).default(['account']),
 
-        jwkset: z.object({
+        jwks: z.object({
             https: z.boolean().default(true),
             host: z.string().default('keycloak'),
             // oxlint-disable-next-line no-magic-numbers

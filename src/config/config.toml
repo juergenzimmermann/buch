@@ -51,7 +51,7 @@ port = 8843
 #httpsJKS = true
 #audience = ["account"]
 
-[keycloak.jwkset]
+[keycloak.jwks]
 #https = true
 host = "localhost"
 port = 8843

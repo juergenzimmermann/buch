@@ -50,7 +50,7 @@ port = 8843
 #clientSecret = <CLIENT_SECRET in .env>
 #audience = ["account"]
 
-[keycloak.jwkset]
+[keycloak.jwks]
 #https = true
 #host = "keycloak"
 #port = 8443
