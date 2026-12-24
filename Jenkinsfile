@@ -64,16 +64,16 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                script {
-                    if (!env.GIT_PASSWORD) {
-                        error('GIT_PASSWORD is not defined')
-                    }
-                }
                 // https://www.jenkins.io/doc/pipeline/steps/git
                 // "named arguments" statt Funktionsaufruf mit Klammern
                 // TODO https://github.com/jenkinsci/git-client-plugin/issues/1687
                 //git url: 'https://github.com/juergenzimmermann/buch', branch: 'main', poll: true
 
+                script {
+                    if (!env.GIT_PASSWORD) {
+                        error('GIT_PASSWORD is not defined')
+                    }
+                }
                 // docker exec -it jenkins git --version
                 sh '''
                     git clone https://${GIT_PASSWORD}@github.com/juergenzimmermann/buch.git
