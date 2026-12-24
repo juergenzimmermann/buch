@@ -62,7 +62,23 @@ pipeline {
 
                 // https://www.jenkins.io/doc/pipeline/steps/git
                 // "named arguments" statt Funktionsaufruf mit Klammern
+                // TODO https://github.com/jenkinsci/git-client-plugin/issues/1687
                 git url: 'https://github.com/juergenzimmermann/buch', branch: 'main', poll: true
+
+                //withCredentials([
+                //    usernamePassword(
+                //        credentialsId: 'github-credentials',
+                //        usernameVariable: 'juergenzimmermann',
+                //        passwordVariable: 'GIT_PASSWORD'
+                //    )
+                //]) {
+                //    sh '''
+                //        git init --object-format=sha256
+                //        git remote add origin https://github.com/juergenzimmermann/buch
+                //        git fetch origin main
+                //        git checkout -B main FETCH_HEAD
+                //    '''
+                //}
             }
         }
 

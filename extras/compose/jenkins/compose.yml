@@ -45,6 +45,11 @@ services:
         source: C:/Zimmermann/volumes/jenkins/jenkins_home
         target: /var/jenkins_home
       - type: bind
+        # TODO https://github.com/jenkinsci/git-client-plugin/issues/1687
+        source: ../../../Jenkinsfile
+        target: /var/Jenkinsfile
+        read_only: true
+      - type: bind
         source: certs
         target: /certs/client
         read_only: true
