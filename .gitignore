@@ -22,6 +22,7 @@ dependencies.svg
 extras/compose/buch/.env
 extras/compose/grafana/grafana.db
 extras/compose/grafana/private-key.pem
+extras/compose/jenkins/certs/key.pem
 extras/compose/keycloak/tls/key.pem
 extras/compose/postgres/password.txt
 extras/compose/postgres/init/tls/server.key
