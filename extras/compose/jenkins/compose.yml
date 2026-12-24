@@ -45,7 +45,7 @@ services:
         source: C:/Zimmermann/volumes/jenkins/jenkins_home
         target: /var/jenkins_home
       - type: bind
-        source: C:/Zimmermann/volumes/jenkins/certs
+        source: certs
         target: /certs/client
         read_only: true
     environment:

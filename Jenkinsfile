@@ -22,7 +22,7 @@ pipeline {
     tools {
         // Einstellungen > Tools > NodeJS Installationen
         // /var/jenkins_home/tools/jenkins.plugins.nodejs.tools.NodeJSInstallation
-        nodejs 'node-26.14.0'
+        nodejs 'node-26.15.1'
     }
 
     // globale Umgebungsvariable:
