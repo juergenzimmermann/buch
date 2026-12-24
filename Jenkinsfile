@@ -73,12 +73,13 @@ pipeline {
                 // "named arguments" statt Funktionsaufruf mit Klammern
                 // TODO https://github.com/jenkinsci/git-client-plugin/issues/1687
                 //git url: 'https://github.com/juergenzimmermann/buch', branch: 'main', poll: true
-                    sh '''
-                        git clone https://${GIT_PASSWORD}@github.com/juergenzimmermann/buch.git
-                        cd buch
-                        git rev-parse --show-object-format
-                    '''
-                }
+
+                // docker exec -it jenkins git --version
+                sh '''
+                    git clone https://${GIT_PASSWORD}@github.com/juergenzimmermann/buch.git
+                    cd buch
+                    git rev-parse --show-object-format
+                '''
             }
         }
 
