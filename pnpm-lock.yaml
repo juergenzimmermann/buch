@@ -202,7 +202,7 @@ snapshots:
 				"c12": "4.0.0-rc.4",
 				"dotenv": "18.0.10",
 				"drizzle-orm": "1.0.0-rc.6",
-				"figlet": "1.13.1",
+				"figlet": "1.13.0",
 				"graphql": "17.1.0",
 				"graphql-yoga": "6.2.0",
 				"hono": "5.0.5",
@@ -3709,8 +3709,8 @@ snapshots:
 			"integrity": "sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==",
 		},
 
-		"figlet@1.13.1": {
-			"integrity": "sha512-phF8skzn6b5jMUtb9Tj1gtEyxUpyaVn5sN09NQbz1wmwDczKLPYplaMwzFk5RIhs18zHHWwob6VqAh4Q5OXKQg==",
+		"figlet@1.13.0": {
+			"integrity": "sha512-gtv594/YXiGqBNyxnz7OcJkFwJ8VHv8nKPQpg6lKNvkAj3tBVI5rP+sapaTQ96EsBl063MNZMGwCjB80ymcnXA==",
 			"engines": {"node": ">= 17.0.0"},
 			"hasBin": true,
 			"dependencies": {
