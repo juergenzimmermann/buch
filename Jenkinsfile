@@ -59,26 +59,26 @@ pipeline {
                     rm -rf extras/doc/api
                     rm -rf extras/doc/html
                 '''
+            }
+        }
 
+        stage('Checkout') {
+            steps {
+                script {
+                    if (!env.GIT_PASSWORD) {
+                        error('GIT_PASSWORD is not defined')
+                    }
+                }
                 // https://www.jenkins.io/doc/pipeline/steps/git
                 // "named arguments" statt Funktionsaufruf mit Klammern
                 // TODO https://github.com/jenkinsci/git-client-plugin/issues/1687
-                git url: 'https://github.com/juergenzimmermann/buch', branch: 'main', poll: true
-
-                //withCredentials([
-                //    usernamePassword(
-                //        credentialsId: 'github-credentials',
-                //        usernameVariable: 'juergenzimmermann',
-                //        passwordVariable: 'GIT_PASSWORD'
-                //    )
-                //]) {
-                //    sh '''
-                //        git init --object-format=sha256
-                //        git remote add origin https://github.com/juergenzimmermann/buch
-                //        git fetch origin main
-                //        git checkout -B main FETCH_HEAD
-                //    '''
-                //}
+                //git url: 'https://github.com/juergenzimmermann/buch', branch: 'main', poll: true
+                    sh '''
+                        git clone https://${GIT_PASSWORD}@github.com/juergenzimmermann/buch.git
+                        cd buch
+                        git rev-parse --show-object-format
+                    '''
+                }
             }
         }
 
