@@ -36,7 +36,7 @@
 # https://cheatsheetseries.owasp.org/cheatsheets/NodeJS_Docker_Cheat_Sheet.html
 
 ARG NODE_VERSION_DHI=26.15.1-1 \
-    NODE_VERSION=27.0.0-alpha.0.4.0
+    NODE_VERSION=27.0.0-alpha.0.5.0
 
 # ---------------------------------------------------------------------------------------
 # S t a g e   d i s t
