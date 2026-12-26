@@ -19,20 +19,18 @@
  */
 
 import { release, type, userInfo } from 'node:os';
+import { type Config } from '../config/config.mts';
 import figlet from 'figlet';
-import { getConfig } from '../config/config.mts';
 import { getLogger } from './logger.mts';
 import process from 'node:process';
 
 const logger = getLogger('banner', 'func');
 
-const config = await getConfig();
-
 /**
  * Ein Banner für den Server-Start.
  * @author [Jürgen Zimmermann](mailto:Juergen.Zimmermann@h-ka.de)
  */
-export const banner = async () => {
+export const banner = async (config: Config) => {
     const { host, nodeEnv, port, runtime } = config.server;
 
     console.log();

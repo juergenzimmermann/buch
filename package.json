@@ -26,6 +26,8 @@
     "Typedoc",
     "Unit-Tests",
     "Validierung",
+    "Vite+",
+    "Vitest",
     "Yoga",
     "Zod",
     "k6",
@@ -36,9 +38,9 @@
   "type": "module",
   "scripts": {
     "start": "node --env-file=.env dist/src/index.mjs",
-    "test": "vitest",
-    "test:coverage": "vitest --coverage",
-    "test:since": "vitest --since-last-run",
+    "test": "vp test --typecheck --watch --ui",
+    "test:coverage": "vp test --coverage --ui",
+    "test:since": "vp test --typecheck --since-last-run --ui",
     "asciidoctor": "node scripts/asciidoctor.mts",
     "dev": "node --env-file=.env --watch src/index.mts",
     "dev:bun": "bun --watch src/index.mts",
@@ -65,7 +67,7 @@
     "typedoc": "typedoc src"
   },
   "dependencies": {
-    "@hono/node-server": "2.1.13",
+    "@hono/node-server": "2.2.0",
     "@opentelemetry/api": "1.10.0",
     "@opentelemetry/exporter-prometheus": "0.303.0",
     "@opentelemetry/exporter-trace-otlp-http": "0.303.0",
@@ -93,7 +95,7 @@
   },
   "devDependencies": {
     "@asciidoctor/core": "4.4.0",
-    "@oxc-node/cli": "1.1.0",
+    "@oxc-node/cli": "1.2.1",
     "@stylistic/eslint-plugin": "6.1.1",
     "@tsconfig/node-ts": "23.6.5",
     "@tsconfig/node26": "26.0.2",
@@ -115,22 +117,9 @@
     "tsrs": "7.1.0",
     "tsx": "4.23.16",
     "typescript": "7.1.2",
-    "vite": "8.4.5",
+    "vite": "8.5.0-beta.0",
+    "vite-plus": "1.12.0",
     "vitest": "5.2.0-beta.3"
-  },
-  "overrides": {
-    "@prisma/client": {
-      "fast-uri": "^3.1.9"
-    },
-    "@prisma/config": {
-      "deepmerge-ts": "^8.0.2"
-    },
-    "@prisma/prisma7": {
-      "fast-uri": "^3.1.9"
-    },
-    "leasot": {
-      "lodash": "^4.18.1"
-    }
   },
   "devEngines": {
     "packageManager": {
@@ -155,5 +144,10 @@
     "bun": "^1.5.0",
     "node": "^27.0.0",
     "pnpm": "^13.0.0-alpha.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "vite-plus>vitest": "5.2.0-beta.3"
+    }
   }
 }

@@ -23,18 +23,14 @@ import { cors } from 'hono/cors';
 import { corsOptions } from './config/cors-options.mts';
 import { createErrorHandler } from './error-handler.mts';
 import { defineMiddleware } from 'hono/handler';
-import { router as devRouter } from './config/dev/dev-router.mts';
 import { getConfig } from './config/config.mts';
 import { getLogger } from './logger/logger.mts';
 import { graphqlApp } from './buch/graphql/graphql-app.mts';
 import { router as healthRouter } from './admin/health-router.mts';
 import { paths } from './config/paths.mts';
-import { requestLogger } from './logger/request-logger.mts';
-import { responseTime } from './logger/response-time.mts';
 import { router } from './buch/router/buch-router.mts';
 import { router as sampleRouter } from './buch/router/sample-router.mts';
 import { secureHeaders } from 'hono/secure-headers';
-import { showRoutes } from 'hono/dev';
 import { traceRequests } from './config/otel.mts';
 
 /**
@@ -70,6 +66,10 @@ const securityHeaders = defineMiddleware(async (c: Context, next: Next) => {
 app.use(secureHeaders(), cors(corsOptions), securityHeaders, compress());
 
 if (logger.isLevelEnabled('debug')) {
+    const [{ responseTime }, { requestLogger }] = await Promise.all([
+        import('./logger/response-time.mts'),
+        import('./logger/request-logger.mts'),
+    ]);
     app.use(responseTime, requestLogger);
 }
 
@@ -90,10 +90,12 @@ const config = await getConfig();
 // Destructuring
 const { nodeEnv } = config.server;
 if (nodeEnv === 'development' || nodeEnv === 'test') {
+    const { router: devRouter } = await import('./config/dev/dev-router.mts');
     app.route(paths.dev, devRouter);
 }
 
 if (logger.isLevelEnabled('debug')) {
+    const { showRoutes } = await import('hono/dev');
     showRoutes(app, {
         verbose: true,
     });
