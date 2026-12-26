@@ -20,9 +20,14 @@ import process from 'node:process';
 // selbst-signiertes Zertifikat
 process.env['NODE_TLS_REJECT_UNAUTHORIZED'] = '0';
 
-// https://vitest.dev/config
+// https://viteplus.dev/config
 // oxlint-disable-next-line import/no-default-export
 export default defineConfig({
+    // ---------------------------------------------------------------------------------------------
+    // o x f m t
+    // ---------------------------------------------------------------------------------------------
+    // https://oxc.rs/docs/guide/usage/formatter/config.html
+    // https://oxc.rs/docs/guide/usage/formatter/config-file-reference.html
     fmt: {
         singleQuote: true,
         trailingComma: 'all',
@@ -52,6 +57,11 @@ export default defineConfig({
         // sortPackageJson: true,
         // printWidth: 100,
     },
+
+    // ---------------------------------------------------------------------------------------------
+    // o x l i n t
+    // ---------------------------------------------------------------------------------------------
+    // https://oxc.rs/docs/guide/usage/linter/config-file-reference
     lint: {
         // https://oxc.rs/docs/guide/usage/linter/plugins.html#supported-plugins
         // default: eslint, typescript, unicorn, oxc
@@ -458,6 +468,11 @@ export default defineConfig({
             },
         ],
     },
+
+    // ---------------------------------------------------------------------------------------------
+    // t e s t
+    // ---------------------------------------------------------------------------------------------
+    // https://vitest.dev/config
     test: {
         projects: [
             {
