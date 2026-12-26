@@ -5,7 +5,6 @@
   },
   "material-icon-theme.activeIconPack": "nest",
   "js/ts.tsdk.path": "node_modules/typescript/lib",
-  "editor.defaultFormatter": "oxc.oxc-vscode",
   "editor.formatOnSave": true,
   "editor.rulers": [100],
   "editor.codeActionsOnSave": {
