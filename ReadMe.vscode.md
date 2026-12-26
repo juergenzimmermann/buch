@@ -56,7 +56,6 @@ installiert werden. Bei _PostgreSQL_ empfiehlt sich die Erweiterung von _Microso
 - Material Icon Theme
 - PlantUML
 - PostgreSQL
-- Oxc
 - Pretty TypeScript Errors
 - Rainbow CSV
 - Todo Tree
