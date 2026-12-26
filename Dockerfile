@@ -35,8 +35,8 @@
 # https://snyk.io/blog/10-best-practices-to-containerize-nodejs-web-applications-with-docker
 # https://cheatsheetseries.owasp.org/cheatsheets/NodeJS_Docker_Cheat_Sheet.html
 
-ARG NODE_VERSION_DHI=26.15.1-1 \
-    NODE_VERSION=27.0.0-alpha.0.5.0
+ARG NODE_VERSION_DHI=26.15.1-2 \
+  NODE_VERSION=27.0.0-alpha.0.5.0
 
 # ---------------------------------------------------------------------------------------
 # S t a g e   d i s t
@@ -44,7 +44,7 @@ ARG NODE_VERSION_DHI=26.15.1-1 \
 FROM node:${NODE_VERSION}-trixie-slim AS dist
 
 ARG NODE_UID=1000 \
-    NODE_GID=1000
+  NODE_GID=1000
 
 RUN <<EOF
   # https://explainshell.com/explain?cmd=set+-eux
@@ -99,7 +99,7 @@ EOF
 FROM node:${NODE_VERSION}-trixie-slim AS dependencies
 
 ARG NODE_UID=1000 \
-    NODE_GID=1000
+  NODE_GID=1000
 
 RUN <<EOF
   set -eux
@@ -138,7 +138,7 @@ FROM dhi.io/node:${NODE_VERSION_DHI}-debian13 AS final
 # docker export $cid | tar -xOf - etc/group
 # docker rm $cid
 ARG NODE_UID=1000 \
-    NODE_GID=1000
+  NODE_GID=1000
 
 WORKDIR /opt/app
 
@@ -163,7 +163,7 @@ LABEL org.opencontainers.image.title="buch" \
   org.opencontainers.image.licenses="GPL-3.0-or-later" \
   org.opencontainers.image.authors="Juergen.Zimmermann@h-ka.de"
 
-  # Bei CMD statt ENTRYPOINT kann das Kommando bei "docker run ..." ueberschrieben werden
-  # "Array Syntax" damit auch <Strg>C funktioniert
+# Bei CMD statt ENTRYPOINT kann das Kommando bei "docker run ..." ueberschrieben werden
+# "Array Syntax" damit auch <Strg>C funktioniert
 
 ENTRYPOINT ["node", "--env-file=.env", "dist/src/index.mjs"]
