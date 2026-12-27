@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-import { UserConfig, defineConfig } from 'vite-plus';
+import { type UserConfig, defineConfig } from 'vite-plus';
 import process from 'node:process';
 
 // selbst-signiertes Zertifikat
