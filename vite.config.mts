@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-import { defineConfig } from 'vite-plus';
+import { UserConfig, defineConfig } from 'vite-plus';
 import process from 'node:process';
 
 // selbst-signiertes Zertifikat
@@ -22,7 +22,7 @@ process.env['NODE_TLS_REJECT_UNAUTHORIZED'] = '0';
 
 // https://viteplus.dev/config
 // oxlint-disable-next-line import/no-default-export
-export default defineConfig({
+export default defineConfig<UserConfig>({
     // ---------------------------------------------------------------------------------------------
     // o x f m t
     // ---------------------------------------------------------------------------------------------
