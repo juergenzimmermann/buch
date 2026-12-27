@@ -99,12 +99,12 @@ sowie die Berechtigung zum Ändern vom Linux-Owner und von der Linux-Group (s.u.
     # Windows
     cd extras\compose\keycloak
     docker run -v kc_tls:/opt/keycloak/tls -v ./tls:/tmp/tls:ro `
-      --rm -it -u 0:0 --entrypoint '' dhi.io/keycloak:26.8.3-debian13 bash
+      --rm -it -u 0:0 --entrypoint '' dhi.io/keycloak:26.8.4-debian13 bash
 
     # macOS/Linux
     cd extras/compose/keycloak
     docker run -v kc_tls:/opt/keycloak/tls -v ./tls:/tmp/tls:ro \
-      --rm -it -u 0:0 --entrypoint '' dhi.io/keycloak:26.8.3-debian13 bash
+      --rm -it -u 0:0 --entrypoint '' dhi.io/keycloak:26.8.4-debian13 bash
 
         cp /tmp/tls/certificate.crt /opt/keycloak/tls/kc_cert
         cp /tmp/tls/key.pem /opt/keycloak/tls/kc_key
@@ -195,7 +195,7 @@ Das Mapping von Port `8443` auf `8843` und von `8080` auf `8880` ist in
         <Next>
             Root URL                https://localhost:3000
             Valid redirect URIs     *
-            Web origins             +
+            Web origins             *
         <Save>
 
         javascript-client
