@@ -53,8 +53,9 @@ export const options: SMTPTransportOptions = {
 
 /**
  * Email mit Subject und Inhalt asynchron senden.
- * @param subject Subject vom Typ string.
- * @param body Inhalt vom Typ string.
+ * @param params Parameter für das Senden von Emails.
+ * @param params.subject Subject vom Typ string.
+ * @param params.body Inhalt vom Typ string.
  * @returns Promise mit void
  *
  * @author [Jürgen Zimmermann](mailto:Juergen.Zimmermann@h-ka.de)

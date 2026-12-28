@@ -11,6 +11,7 @@ pnpm-lock.json
 # Generierte Dateien
 build
 drizzle
+extras/doc/api/*
 extras/doc/html/*
 extras/doc/ReadMe.html
 temp

@@ -56,23 +56,38 @@ export const selectFileByBuchId = async (
     return buchFile;
 };
 
+export type InsertBuchFileType = {
+    /** Bytes. */
+    data: Buffer;
+    /** Dateiname. */
+    filename: string;
+    /** MIME-Typ. */
+    mimetype: string;
+    /** ID des Buches. */
+    buchId: number;
+    /** Laufende Transaktion. */
+    tx: NodePgTransaction<typeof relations>;
+};
+
 /**
  * In der Tabelle _buch_file_ wird ein Datensatz gelöscht.
- * @param data Bytes
- * @param filename Dateiname
- * @param mimetype MIME-Typ
- * @param buchId ID des Buches passend zum zu löschenden Datensatz.
- * @param tx Laufende Transaktion
+ * @param params Parameter für das Einfügen einer neuen Datei zu einem Buch.
+ * @param params.data Bytes
+ * @param params.filename Dateiname
+ * @param params.mimetype MIME-Typ
+ * @param params.buchId ID des Buches
+ * @param params.tx Laufende Transaktion
  * @returns Generierte ID oder undefined
+ *
+ * @author [Jürgen Zimmermann](mailto:Juergen.Zimmermann@h-ka.de)
  */
-// oxlint-disable-next-line max-params
-export const insertBuchFile = async (
-    data: Buffer,
-    filename: string,
-    mimetype: string,
-    buchId: number,
-    tx: NodePgTransaction<typeof relations>,
-) => {
+export const insertBuchFile = async ({
+    data,
+    filename,
+    mimetype,
+    buchId,
+    tx,
+}: InsertBuchFileType) => {
     logger.debug(
         'insertBuchFile:, filename=%s, mimetype=%s, buchId=%d',
         filename,

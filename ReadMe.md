@@ -323,7 +323,7 @@ Falls der Server nicht gestartet werden kann, weil z.B. der Port `3000` belegt i
 kann man bei Windows in der Powershell zunächst die ID vom Betriebssystem-Prozess ermitteln,
 der den Port belegt und danach diesen Prozess beenden:
 
-```powershell
+```shell
     netstat -ano | findstr ':3000'
     taskkill /F /PID <Prozess-ID>
 ```

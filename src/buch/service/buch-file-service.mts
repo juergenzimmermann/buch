@@ -61,23 +61,42 @@ export const findFileByBuchId = async (
     return buchFile;
 };
 
+export type AddFileType = {
+    /** ID des Buches. */
+    buchId: number;
+    /** Bytes. */
+    data: Buffer;
+    /** Dateigröße in Bytes. */
+    size: number;
+    /** Dateiname. */
+    filename: string;
+    /** MIME-Type. */
+    mimetype: string;
+};
+
 /**
  * Zu einem vorhandenen Buch eine Binärdatei mit z.B. einem Bild abspeichern.
- * @param buchId ID des vorhandenen Buches
- * @param data Bytes der Datei als Buffer Node
- * @param name Dateiname
- * @param size Dateigröße in Bytes
- * @param type MIME-Typ, z.B. image/png
+ * @param params Parameter, um zu einem Buch eine neue Binärdatei anzulegen.
+ * @param params.buchId ID des vorhandenen Buches
+ * @param params.data Bytes der Datei als Buffer Node
+ * @param params.size Dateigröße in Bytes
+ * @param params.filename Dateiname
+ * @param params.mimetype MIME-Typ, z.B. image/png
  * @returns Entity-Objekt für `BuchFile`
  */
-// oxlint-disable-next-line max-params
-export const addFile = async (
-    buchId: number,
-    data: Buffer,
-    size: number,
-    filename: string,
-    mimetype: string,
-): Promise<Readonly<number>> => {
+export const addFile = async ({
+    buchId,
+    data,
+    size,
+    filename,
+    mimetype,
+}: {
+    buchId: number;
+    data: Buffer;
+    size: number;
+    filename: string;
+    mimetype: string;
+}): Promise<Readonly<number>> => {
     logger.debug(
         'addFile: buchId=%d, size=%d, filename=%s, mimetype=%s',
         buchId,
@@ -97,7 +116,7 @@ export const addFile = async (
     const idResult = await db.transaction(async (tx) => {
         // evtl. vorhandene Datei löschen
         await deleteBuchFile(buchId, tx);
-        return await insertBuchFile(data, filename, mimetype, buchId, tx);
+        return await insertBuchFile({ data, filename, mimetype, buchId, tx });
     });
     if (idResult === undefined) {
         throw new InternalServerError(`Fehler beim INSERT von ${name}`);

@@ -96,7 +96,8 @@ export const withSpan = <T,>(name: string, callback: (span: Span) => Promise<T>)
         }
     });
 
-type AsyncFunction<This, Args extends unknown[], Result> = (
+/** Typdefinition für die _Arrow Function_ {@linkcode span} */
+export type AsyncFunction<This, Args extends unknown[], Result> = (
     this: This,
     ...args: Args
 ) => Promise<Result>;
@@ -105,7 +106,6 @@ type AsyncFunction<This, Args extends unknown[], Result> = (
  * Decorator-Factory, um einen Wrapper für eine Funktion bereitzustellen, der einen _Span_ für eine
  * asynchrone Funktion im _Service_ oder _Repository_ erstellt.
  * @param name Name des Span
- * @param target zu dekorierende Funktion, die im Span aufgerufen wird
  * @returns dekorierte Funktion
  */
 export const span =

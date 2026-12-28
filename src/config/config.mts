@@ -61,8 +61,8 @@ if (logLevels.includes(logLevelEnv as LogLevel)) {
     logLevelDefault = 'info';
 }
 
-// Zod-Schema fuer config.toml
-const ConfigSchema = z.object({
+/** Zod-Schema fuer config.toml */
+export const ConfigSchema = z.object({
     server: z.object({
         host: z.string().default(hostname()),
         // oxlint-disable-next-line no-magic-numbers

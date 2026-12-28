@@ -44,6 +44,8 @@ export default defineConfig<UserConfig>({
             'src/config/resources/postgresql/*.sql',
             'src/config/resources/tls/*.crt',
             'src/config/resources/tls/*.pem',
+            'favicon.ico',
+            'extras/doc/html/*',
         ],
 
         // von .editorconfig übernommen:

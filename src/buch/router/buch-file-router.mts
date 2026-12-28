@@ -89,7 +89,13 @@ router.post('/:id', rolesRequired('admin', 'user'), async (c) => {
         return createProblemDetails(c, badRequest, `Datei mit ${size} Bytes`);
     }
     const buffer = Buffer.from(await file.arrayBuffer());
-    const fileId = await addFile(idNumber, buffer, size, name, type);
+    const fileId = await addFile({
+        buchId: idNumber,
+        data: buffer,
+        size,
+        filename: name,
+        mimetype: type,
+    });
     logger.debug('upload: fileId=%d', fileId);
 
     const location = `${createBaseUrl(c.req)}/file/${id}`;

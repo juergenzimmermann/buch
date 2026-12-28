@@ -75,7 +75,7 @@ export const insertTitel = async (
 
 /**
  * In die Tabelle _abbildung_ wird ein neuer Datensatz eingefügt.
- * @param titel Neuer Datensatz für die Tabelle _abbildung_.
+ * @param abbildung Neuer Datensatz für die Tabelle _abbildung_.
  * @param buchId Fremdschlüssel für die Tabelle _buch_.
  * @param tx Laufende Transaktion
  * @returns Generierte ID oder undefined

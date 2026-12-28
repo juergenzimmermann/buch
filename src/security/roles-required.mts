@@ -22,7 +22,8 @@ import { getLogger } from '../logger/logger.mts';
 
 const logger = getLogger('security/roles-required');
 
-type Rolle = 'admin' | 'user';
+/** Rollen für die Middleware `rolesRequired` */
+export type Rolle = 'admin' | 'user';
 
 const config = await getConfig();
 const { audience, clientId, host, https, jwks, port, realm } = config.keycloak;
