@@ -98,10 +98,9 @@ router.put('/:id', rolesRequired('admin', 'user'), async (c) => {
     }
     logger.debug('put: requestBody=%o', requestBody as any);
     const buchUpdate: BuchUpdateType = BuchUpdateSchema.parse(requestBody);
-    console.error('!!!333');
     logger.debug('put: buchUpdate=%o', buchUpdate);
 
-    const neueVersion = await update(idNumber, buchUpdate, version);
+    const neueVersion = await update({ id: idNumber, buch: buchUpdate, version });
     logger.debug('put: neueVersion=%d', neueVersion);
     const headers = {
         ETag: `"${neueVersion}"`,

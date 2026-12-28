@@ -24,17 +24,20 @@ import { buchTable, titelTable } from '../../db/schema.mts';
 import { getLogger } from '../../logger/logger.mts';
 
 type Schlagwort = string | boolean | undefined;
+
+type BuildSchlagwoerterType = {
+    javascript: Schlagwort;
+    typescript: Schlagwort;
+    java: Schlagwort;
+    python: Schlagwort;
+};
+
 const buildSchlagwoerter = ({
     javascript,
     typescript,
     java,
     python,
-}: {
-    javascript: Schlagwort;
-    typescript: Schlagwort;
-    java: Schlagwort;
-    python: Schlagwort;
-}): ReadonlyArray<string> => {
+}: BuildSchlagwoerterType): ReadonlyArray<string> => {
     const schlagwoerter: string[] = [];
     if (typeof javascript === 'boolean' || javascript?.toLowerCase() === 'true') {
         schlagwoerter.push('JAVASCRIPT');

@@ -138,7 +138,8 @@ export const insert = async (buchNeu: BuchNeuType) => {
 // =============================================================================
 // U P D A T E
 // =============================================================================
-const checkLatestVersion = async (id: number, version: number) => {
+type CheckLatestVersionType = { id: number; version: number };
+const checkLatestVersion = async ({ id, version }: CheckLatestVersionType) => {
     logger.debug('checkLatestVersion: id=%d, version=%d', id, version);
 
     const versionDb = await selectVersionById(id);
@@ -156,24 +157,34 @@ const checkLatestVersion = async (id: number, version: number) => {
     return versionDb;
 };
 
+export type UpdateType = {
+    /** ID des zu aktualisierenden Buchs */
+    id: number;
+    /** Neue Daten für das Buch */
+    buch: BuchUpdateType;
+    /** Versionsnummer des Buchs */
+    version: number;
+};
+
 /**
  * Ein vorhandenes Buch soll aktualisiert werden.
- * @param id ID des zu aktualisierenden Buchs
- * @param buch Neue Daten für das Buch
- * @param version Versionsnummer des Buchs
+ * @param params Neue Daten für ein Buch
+ * @param params.id ID des zu aktualisierenden Buchs
+ * @param params.buch Neue Daten für das Buch
+ * @param params.version Versionsnummer des Buchs
  * @returns Die neue Versionsnummer gemäß optimistischer Synchronisation
  * @throws NotFoundException falls kein Buch zur ID vorhanden ist
  * @throws VersionInvalidException falls die Versionsnummer ungültig ist
  * @throws VersionOutdatedException falls die Versionsnummer veraltet ist
  */
-export const update = async (id: number, buch: BuchUpdateType, version: number) => {
+export const update = async ({ id, buch, version }: UpdateType) => {
     logger.debug('update: id=%s, buch=%o, version=%s', id, buch, version);
     if (id === undefined) {
         logger.debug('update: Keine gueltige ID');
         throw new NotFoundError(`Es gibt kein Buch mit der ID ${id}.`);
     }
 
-    const versionDB = await checkLatestVersion(id, version);
+    const versionDB = await checkLatestVersion({ id, version });
     logger.debug('update: versionDB=%d', versionDB);
 
     const { preis, rabatt } = buch;

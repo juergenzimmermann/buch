@@ -99,7 +99,7 @@ describe('buch-write-service: update', () => {
         returningMock.mockResolvedValueOnce([{ version: 1 }]);
 
         // when
-        const versionNachher = await update(id, buch, versionVorher);
+        const versionNachher = await update({ id, buch, version: versionVorher });
 
         // then
         expect(versionNachher).toBe(versionVorher + 1);
@@ -114,7 +114,7 @@ describe('buch-write-service: update', () => {
         limitMock.mockResolvedValueOnce([{ version: 1 }]);
 
         // when / then
-        await expect(update(id, buch, version)).rejects.toThrow(
+        await expect(update({ id, buch, version })).rejects.toThrow(
             `Die Versionsnummer ${version} ist nicht aktuell.`,
         );
     });
@@ -125,7 +125,7 @@ describe('buch-write-service: update', () => {
         const version = 0;
 
         // when / then
-        await expect(update(id as any, buch, version)).rejects.toThrow(
+        await expect(update({ id: id as any, buch, version })).rejects.toThrow(
             'Es gibt kein Buch mit der ID undefined',
         );
     });

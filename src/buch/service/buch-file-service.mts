@@ -90,13 +90,7 @@ export const addFile = async ({
     size,
     filename,
     mimetype,
-}: {
-    buchId: number;
-    data: Buffer;
-    size: number;
-    filename: string;
-    mimetype: string;
-}): Promise<Readonly<number>> => {
+}: AddFileType): Promise<Readonly<number>> => {
     logger.debug(
         'addFile: buchId=%d, size=%d, filename=%s, mimetype=%s',
         buchId,
