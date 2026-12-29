@@ -20,8 +20,8 @@
 #               ggf. --progress=plain
 #               ggf. --no-cache
 #
-#           Windows:   Get-Content Dockerfile.alpine | docker run --rm --interactive hadolint/hadolint:v2.17.0-debian
-#           macOS:     cat Dockerfile.alpine | docker run --rm --interactive hadolint/hadolint:v2.17.0-debian
+#           Windows:   Get-Content Dockerfile.alpine | docker run --rm --interactive hadolint/hadolint:v2.18.0-debian
+#           macOS:     cat Dockerfile.alpine | docker run --rm --interactive hadolint/hadolint:v2.18.0-debian
 #
 #           docker debug juergenzimmermann/buch:2027.4.1-alpine
 #           docker network ls
@@ -35,7 +35,7 @@
 # https://cheatsheetseries.owasp.org/cheatsheets/NodeJS_Docker_Cheat_Sheet.html
 
 ARG NODE_VERSION=27.0.0-alpha.0.5.0 \
-    ALPINE_VERSION=3.25
+  ALPINE_VERSION=3.25
 
 # ---------------------------------------------------------------------------------------
 # S t a g e   d i s t
@@ -43,7 +43,7 @@ ARG NODE_VERSION=27.0.0-alpha.0.5.0 \
 FROM node:${NODE_VERSION}-alpine${ALPINE_VERSION} AS dist
 
 ARG NODE_UID=1000 \
-    NODE_GID=1000
+  NODE_GID=1000
 
 RUN <<EOF
   # https://explainshell.com/explain?cmd=set+-eux
@@ -101,7 +101,7 @@ EOF
 FROM node:${NODE_VERSION}-alpine${ALPINE_VERSION} AS dependencies
 
 ARG NODE_UID=1000 \
-    NODE_GID=1000
+  NODE_GID=1000
 
 ENV PYTHONUNBUFFERED=1
 
@@ -136,7 +136,7 @@ EOF
 FROM node:${NODE_VERSION}-alpine${ALPINE_VERSION} AS final
 
 ARG NODE_UID=1000 \
-    NODE_GID=1000
+  NODE_GID=1000
 
 RUN <<EOF
   set -eux

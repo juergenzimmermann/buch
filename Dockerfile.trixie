@@ -20,8 +20,8 @@
 #               ggf. --progress=plain
 #               ggf. --no-cache
 #
-#           Windows:   Get-Content Dockerfile.trixie | docker run --rm --interactive hadolint/hadolint:v2.17.0-debian
-#           macOS:     cat Dockerfile.trixie | docker run --rm --interactive hadolint/hadolint:v2.17.0-debian
+#           Windows:   Get-Content Dockerfile.trixie | docker run --rm --interactive hadolint/hadolint:v2.18.0-debian
+#           macOS:     cat Dockerfile.trixie | docker run --rm --interactive hadolint/hadolint:v2.18.0-debian
 #
 #           docker debug juergenzimmermann/buch:2027.4.1-trixie
 #           docker network ls
@@ -39,7 +39,7 @@ ARG NODE_VERSION=27.0.0-alpha.0.5.0
 FROM node:${NODE_VERSION}-trixie-slim AS dist
 
 ARG NODE_UID=1000 \
-    NODE_GID=1000
+  NODE_GID=1000
 
 RUN <<EOF
   # https://explainshell.com/explain?cmd=set+-eux
@@ -94,7 +94,7 @@ EOF
 FROM node:${NODE_VERSION}-trixie-slim AS dependencies
 
 ARG NODE_UID=1000 \
-    NODE_GID=1000
+  NODE_GID=1000
 
 RUN <<EOF
   set -eux
@@ -129,7 +129,7 @@ EOF
 FROM node:${NODE_VERSION}-trixie-slim AS final
 
 ARG NODE_UID=1000 \
-    NODE_GID=1000
+  NODE_GID=1000
 
 RUN <<EOF
   set -eux
