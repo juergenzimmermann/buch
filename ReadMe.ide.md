@@ -1,4 +1,4 @@
-# Hinweise zu VS Code
+# Hinweise zu VS Code und Grok Build
 
 <!--
   Copyright (C) 2025 - present Juergen Zimmermann, Hochschule Karlsruhe
@@ -24,46 +24,50 @@
 
 ## Installation
 
-Visual Studio Code kann man von https://code.visualstudio.com/Download herunterladen.
+_Visual Studio Code_ kann man von https://code.visualstudio.com/Download herunterladen.
+_Grok Build_ kann man von https://grok.com/product/build herunterladen.
 Natürlich kann auch WebStorm, IntelliJ IDEA, Visual Studio oder ... benutzt werden.
 
 ## Erweiterungen
 
 Die folgenden _Erweiterungen_ (Menüpunkt am linken Rand) sind empfehlenswert.
-_GitHub Copilot_ ist seit VS Code _1.116_ in VS Code enthalten und muss nicht separat
-installiert werden. Bei _PostgreSQL_ empfiehlt sich die Erweiterung von _Microsoft_.
+Bei _VS Code_ sind die Erweiterungen über das entsprechende Icon am linken Rand erreichbar,
+und bei _Grok Build_ am oberen Rand über dem _Explorer_ Teilfenster.
+
+_GitHub Copilot_ ist seit 2026 in VS Code in VS Code enthalten und muss nicht separat
+installiert werden.
 
 - AsciiDoc
-- Best TOML
+- Best TOML (für VS Code)
 - Better Comments
 - Bruno
 - Codex – OpenAI’s coding agent
 - Container Tools
-- Docker DX
+- Docker DX (für VS Code)
 - DotENV
 - EditorConfig for VS Code
 - Error Lens
+- Even Better TOML (für Grok Build)
 - German Language Pack for Visual Studio Code
 - GitLens
 - GraphQL: Syntax Highlighting
 - HashiCorp HCL
-- MarkdownLint
+- markdownLint
 - Material Icon Theme
 - Oxc
 - PlantUML
 - PostgreSQL
+- PowerShell
 - Pretty TypeScript Errors
 - Rainbow CSV
-- Todo Tree
 - TypeScript 7
 - TypeScript Importer
 - Version Lens
 - Vitest
 - YAML
 
-_GitHub Copilot Chat_ und _Codex – OpenAI’s coding agent_ sind KI-Werkzeuge für
-_Code Completion_ und _Chat_. Wenn in der kostenlosen Variante die Anzahl der
-Anfragen pro Monat aufgebraucht ist, wird nach folgenden Zeiten zurückgesetzt:
+Wenn in der kostenlosen Variante von _GitHub Copilot Chat_ und _Codex – OpenAI’s coding agent_
+die Anzahl der Anfragen pro Monat aufgebraucht ist, wird nach folgenden Zeiten zurückgesetzt:
 
 - _GitHub Copilot Chat_: Reset zum 1. des nächsten Monats
 - _Codex – OpenAI’s coding agent_: nach 4 Tagen
