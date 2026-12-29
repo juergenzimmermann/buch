@@ -97,9 +97,12 @@ export const ConfigSchema = z.object({
         poolMax: z.number().int().min(1).max(100).default(10), // oxlint-disable-line no-magic-numbers
         poolIdleTimeoutMillis: z.number().int().min(1_000).max(60_000).default(10_000), // oxlint-disable-line no-magic-numbers
         poolConnectionTimeoutMillis: z.number().int().min(1_000).default(3_000), // oxlint-disable-line no-magic-numbers
-        populate: z.boolean().default(false),
-        log: z.boolean().optional(),
-        admin: z.string().default('postgres'),
+
+        dev: z.object({
+            admin: z.string().default('postgres'),
+            populate: z.boolean().default(false),
+            log: z.boolean().optional(),
+        }),
     }),
 
     keycloak: z.object({

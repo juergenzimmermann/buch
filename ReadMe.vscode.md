@@ -34,31 +34,28 @@ _GitHub Copilot_ ist seit VS Code _1.116_ in VS Code enthalten und muss nicht se
 installiert werden. Bei _PostgreSQL_ empfiehlt sich die Erweiterung von _Microsoft_.
 
 - AsciiDoc
+- Best TOML
 - Better Comments
-- Bun for Visual Studio Code
+- Bruno
 - Codex – OpenAI’s coding agent
 - Container Tools
 - Docker DX
 - DotENV
 - EditorConfig for VS Code
 - Error Lens
-- Even Better TOML
 - German Language Pack for Visual Studio Code
 - GitLens
-- Git Graph
-- Git History
-- GraphQL
-  - Language Feature Support
-  - Syntax Highlighting
+- GraphQL: Syntax Highlighting
 - HashiCorp HCL
-- JavaScript and TypeScript Nightly
 - MarkdownLint
 - Material Icon Theme
+- Oxc
 - PlantUML
 - PostgreSQL
 - Pretty TypeScript Errors
 - Rainbow CSV
 - Todo Tree
+- TypeScript 7
 - TypeScript Importer
 - Version Lens
 - Vitest

@@ -32,8 +32,8 @@ import { sql } from 'drizzle-orm';
 const config = await getConfig();
 
 const {
-    admin,
     database,
+    dev,
     adminPassword,
     host,
     cert,
@@ -41,9 +41,9 @@ const {
     tlsMaxVersion,
     poolIdleTimeoutMillis,
     poolConnectionTimeoutMillis,
-    log,
 } = config.db;
-const activated = config.db.populate === true;
+const { admin, log } = dev;
+const activated = dev.populate === true;
 const { nodeEnv, runtime } = config.server;
 
 const connection: PoolConfig =

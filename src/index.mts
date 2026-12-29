@@ -37,7 +37,7 @@ if (nodeEnv === 'development' || nodeEnv === 'test') {
     // selbst-signiertes Zertifikat: Umgebungsvariable NODE_TLS_REJECT_UNAUTHORIZED setzen
     process.env['NODE_TLS_REJECT_UNAUTHORIZED'] = '0';
 }
-if (config.db.populate === true) {
+if (config.db.dev.populate === true) {
     const { populate } = await import('./config/dev/db-populate.mts');
     await populate();
 }
