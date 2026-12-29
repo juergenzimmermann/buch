@@ -221,7 +221,7 @@ snapshots:
 			},
 			"devDependencies": {
 				"@asciidoctor/core": "4.4.0",
-				"@oxc-node/cli": "1.2.1",
+				"@oxc-node/cli": "1.3.0",
 				"@stylistic/eslint-plugin": "6.1.1",
 				"@tsconfig/node-ts": "23.6.5",
 				"@tsconfig/node26": "26.0.2",
@@ -238,8 +238,8 @@ snapshots:
 				"drizzle-kit": "1.0.0-rc.6",
 				"globals": "17.15.1",
 				"leasot": "15.0.0",
-				"oxfmt": "0.84.0",
-				"oxlint": "1.99.0",
+				"oxfmt": "0.85.0",
+				"oxlint": "1.100.0",
 				"tsrs": "7.1.0",
 				"tsx": "4.23.16",
 				"typedoc-ts7": "0.28.21",
@@ -1374,113 +1374,113 @@ snapshots:
 			"engines": {"node": ">=14"},
 		},
 
-		"@oxc-node/cli@1.2.1": {
-			"integrity": "sha512-nin6taW1Mx+wN2GzCk8wjBzqjiRWxCv2UgDnSDEvXSnxgNAA0kZPY2EoFWLcKS7TtzGyewLeZTOPAAr9fwdFnw==",
+		"@oxc-node/cli@1.3.0": {
+			"integrity": "sha512-W6Ha83j+eY2kf7xaJ/EwZbNLwzcTSnfsdCvFWxMjDBkAz/SGGMe3xN4wQ/RGcxj8Rnmv25Hs5PupZDwRmc4yXw==",
 			"hasBin": true,
 			"dependencies": {
-				"@oxc-node/core": "1.2.1",
+				"@oxc-node/core": "1.3.0",
 			},
 		},
 
-		"@oxc-node/core-android-arm-eabi@1.2.1": {
-			"integrity": "sha512-2XfO4yx+4rUOAJEudMHGMNazK+XQTK9cFhTdyFDwbgeELe/mlm1ZxvnVn+oxz73JPe1UogF0wrxsiPDUUPvQHA==",
+		"@oxc-node/core-android-arm-eabi@1.3.0": {
+			"integrity": "sha512-65dVnQ7BnV9ybrzGbqyUP1mh664xrZxAsc3TIIy6r8VVgmccPiD2Vz20KFJWdoMU89G4aAFWydt3SCClU6n+8g==",
 			"cpu": ["arm"],
 			"os": ["android"],
 			"optional": true,
 		},
 
-		"@oxc-node/core-android-arm64@1.2.1": {
-			"integrity": "sha512-MomHJjjLtfzyWjVAnEi2WPo/nsT4ElpYkHVetasy9XUnQNM4fTk36fdosXT5HvBi55F70UFLktAK4698MliciQ==",
+		"@oxc-node/core-android-arm64@1.3.0": {
+			"integrity": "sha512-mv+F7cxAL2eZ7MtXPJ1Yz69AJapet8gtflvw1x7M7qG3sZJWGaKAZ73LGsvI1kP7qB+uk4yPCNkLapElBoSxeg==",
 			"cpu": ["arm64"],
 			"os": ["android"],
 			"optional": true,
 		},
 
-		"@oxc-node/core-darwin-arm64@1.2.1": {
-			"integrity": "sha512-UhuJeUOmrqunglAovVc1z5k9ExCpALUS0BY37aAjYiYKOQzljObd7WFMM/BQl7yxnnW8MSFgGJ2t5ltTbg1LsA==",
+		"@oxc-node/core-darwin-arm64@1.3.0": {
+			"integrity": "sha512-NRhOq3ChfA9JMicqu9K4+q5pkw0/UXW/xyJNLz6/9fRO1e6uQN+S3jR3DLpAOeSjw2vza7Xt73bByZ+G1EGVMA==",
 			"cpu": ["arm64"],
 			"os": ["darwin"],
 			"optional": true,
 		},
 
-		"@oxc-node/core-darwin-x64@1.2.1": {
-			"integrity": "sha512-9JJ+++Ptio7XBSez6W8H9pNR36N1PxvRLLNUsVKleGt/4CFiFh7fCuDr/Yf0JBw1UVIheRmhTNNG3NlYK1PeEw==",
+		"@oxc-node/core-darwin-x64@1.3.0": {
+			"integrity": "sha512-FU0HNDMZYjG27Xukoh6C21+kAMe81FTQfL11eXDSMNjP5wiQjxA8YMc69vjWdUuEqgqUB5xVau0BJjAR1PYaRg==",
 			"cpu": ["x64"],
 			"os": ["darwin"],
 			"optional": true,
 		},
 
-		"@oxc-node/core-freebsd-x64@1.2.1": {
-			"integrity": "sha512-nSTiawsKtiUhKWRtSzjQrvW2hgWVSOqBBU9GVlv67Rz/8yxOV3N3et0Jz5nKQugMBU9/CSRasxRqe522dtNkPg==",
+		"@oxc-node/core-freebsd-x64@1.3.0": {
+			"integrity": "sha512-Sv9Wtae9DvKJ2W7fDrGc3Ik0gdKZ+cReJhMcDUXemt+jhTnLf/6VP2tPUX1R+2oPy0UtNmWTx8pqk7rg7U79PA==",
 			"cpu": ["x64"],
 			"os": ["freebsd"],
 			"optional": true,
 		},
 
-		"@oxc-node/core-linux-arm-gnueabihf@1.2.1": {
-			"integrity": "sha512-rzp+ngcqk1aNGhCA/kNVkW5VHNtTghwj2QJMImg57CO1lNg/stEPNU9T8cGC1jMgVZNb0b0hc94kBandI/7oKg==",
+		"@oxc-node/core-linux-arm-gnueabihf@1.3.0": {
+			"integrity": "sha512-cHKhMbr3XOFbCshAGnSxmMNwdQjL8eBpG0cUAuwFvrHpjji352SJBvZEPoys825/TyzVjeQuYCltP+qBXbbvJw==",
 			"cpu": ["arm"],
 			"os": ["linux"],
 			"optional": true,
 		},
 
-		"@oxc-node/core-linux-arm64-gnu@1.2.1": {
-			"integrity": "sha512-Wtn0ZDdTJ9VBK2gJZtcgq4OLKkKaloidTkv0M5YQsWxdjjQhrnzthbb1Bb6ZS/tO5l5ZARdg1APHFDVDyaXhgw==",
+		"@oxc-node/core-linux-arm64-gnu@1.3.0": {
+			"integrity": "sha512-i/oXIz0CV95Z7L9mAisZw+vlcLkrCDAKN0RdUDvm/otNRPtApoCiTbu1SjEcAX9q3REHFhc+SBJzsndlsJpjxw==",
 			"cpu": ["arm64"],
 			"os": ["linux"],
 			"libc": ["glibc"],
 			"optional": true,
 		},
 
-		"@oxc-node/core-linux-arm64-musl@1.2.1": {
-			"integrity": "sha512-39GUwqvsucmSmRHmfWmBJ6p3BUp/pY6sidTzps4Ir1cY+ZWrSAWajXj6q7O3NoAUK7CbhLFOJhZzWm4FApVDuw==",
+		"@oxc-node/core-linux-arm64-musl@1.3.0": {
+			"integrity": "sha512-xgu2AtAnmWp4joCNcW4uR3XyGo8tUVsXbZnDbgbg/mvzlumV3ojTgZZ2jKskLpNO+cGgIgbjArOlTMsnz+49eg==",
 			"cpu": ["arm64"],
 			"os": ["linux"],
 			"libc": ["musl"],
 			"optional": true,
 		},
 
-		"@oxc-node/core-linux-ppc64-gnu@1.2.1": {
-			"integrity": "sha512-Tg3t+Y6+B1vDweLrZ+pX+I47Mo+nIng9I5eZ/jmN0qtkgRFeZtFPMryKD6OBEM5D2GIY2SkGYHm6NKBjSKTyLQ==",
+		"@oxc-node/core-linux-ppc64-gnu@1.3.0": {
+			"integrity": "sha512-lT5Relc2sngjk/EkqCXI+zXy4/bXFSXAuqvpQcxgvaykYLwFAXGiyUitd4wMVap9efVy+nTBoFpUwRGJ695mXg==",
 			"cpu": ["ppc64"],
 			"os": ["linux"],
 			"libc": ["glibc"],
 			"optional": true,
 		},
 
-		"@oxc-node/core-linux-s390x-gnu@1.2.1": {
-			"integrity": "sha512-5Got9vOkRBS3tUS7devh8RhQ7UsTfGdWRlGbnmUN+7ZSy8ix9j937kHja5gqR4s1ZcTaLar55luK1wZtWF4k3g==",
+		"@oxc-node/core-linux-s390x-gnu@1.3.0": {
+			"integrity": "sha512-0AvT5bLhTACb4xuo/hz7pQ3nklBgaODl9aJm/AK/o0chER3YiEdpI1nokRfwkfMb2Yp4mKpTTjC27AswoatTpw==",
 			"cpu": ["s390x"],
 			"os": ["linux"],
 			"libc": ["glibc"],
 			"optional": true,
 		},
 
-		"@oxc-node/core-linux-x64-gnu@1.2.1": {
-			"integrity": "sha512-iVsMyu9nP8kVMai7a5wsBIkHimkOeiasddslYgjl0lrhZuabhFC47V7k5zO4oFqGIWYFKqiqSv+uwfaO6taBAA==",
+		"@oxc-node/core-linux-x64-gnu@1.3.0": {
+			"integrity": "sha512-inBH1q2mlfImjRHLMdnoJLm+qe6ZX/faeLyeje7yLFnFHXMamA7qD7ksXsjjlSM4KYwGZWPdxKQidTkn0RugVw==",
 			"cpu": ["x64"],
 			"os": ["linux"],
 			"libc": ["glibc"],
 			"optional": true,
 		},
 
-		"@oxc-node/core-linux-x64-musl@1.2.1": {
-			"integrity": "sha512-E3JvIE8cMqBG7W7IHXSxDiQYRGjDW+yzX98RbqsEYSfDxJJrzQddoBrDgSTQWR/4qabDE1bkDFdVho7/nyJ5TA==",
+		"@oxc-node/core-linux-x64-musl@1.3.0": {
+			"integrity": "sha512-0FsTlrNKMdjOY53IRhw5MfVCmniVadBW8IaifcTDDaIREZ6sxV/pAQ/qUcn21zsO5O5SgJyVNouFqjzphGwSJQ==",
 			"cpu": ["x64"],
 			"os": ["linux"],
 			"libc": ["musl"],
 			"optional": true,
 		},
 
-		"@oxc-node/core-openharmony-arm64@1.2.1": {
-			"integrity": "sha512-ejD7ZolCGVy5cXFXsQnpXpyyrpwwxliIIo1oncEXPDgIoA+mri+57QODBYSlbI9eVHUh1sa8cmmz1hg/IZg7PQ==",
+		"@oxc-node/core-openharmony-arm64@1.3.0": {
+			"integrity": "sha512-ZFsUhQn910QyDIHp/bo9+58hlV15H5SGEdYWW58iecqWXj0mTrw9b7+cYIZIMfCsbnOhl05hfo6ygEpA3qCiUQ==",
 			"cpu": ["arm64"],
 			"os": ["openharmony"],
 			"optional": true,
 		},
 
-		"@oxc-node/core-wasm32-wasi@1.2.1": {
-			"integrity": "sha512-zAjBE9CEn2bJlnJNxsH28PZxcsUb7sByhXocLGlkaffTnIBkuQcB52EhoOJTKi/NM15EXmkSx5NyfqKVf2JrSQ==",
+		"@oxc-node/core-wasm32-wasi@1.3.0": {
+			"integrity": "sha512-xGKls1kHiuF7T+PAPvIVhxgQqqGVaWgqCAxfM2hHkgPIGO5eemEQa3LidA5gp95BHZaNoQ6TGU6sDBpfkuo8GQ==",
 			"engines": {"node": "^20.19.0 || ^22.13.0 || >=23.5.0"},
 			"cpu": ["wasm32"],
 			"optional": true,
@@ -1491,50 +1491,50 @@ snapshots:
 			},
 		},
 
-		"@oxc-node/core-win32-arm64-msvc@1.2.1": {
-			"integrity": "sha512-jhLdQHzqpLRzbIwPjwztk2ozV9JsVpQ7LJspYBhGtTPahC3SNOKU+N/YK/KGhc4g0i0iMfLU6Rt3sVE0mVDhKA==",
+		"@oxc-node/core-win32-arm64-msvc@1.3.0": {
+			"integrity": "sha512-11eJgpbzxKSXaDdOC6FcSTntY/HbjL4S4H7oA5S9/jSz0JENdGaT9JcWaHuzFYTpAAweAqsmtSDF9cYkd3vJxA==",
 			"cpu": ["arm64"],
 			"os": ["win32"],
 			"optional": true,
 		},
 
-		"@oxc-node/core-win32-ia32-msvc@1.2.1": {
-			"integrity": "sha512-xKtfMrH4xhT6jwRurCdWUQVnsdwpTbPl/gHJ25NW4k6BdaSWEeTFTCqXrR40Kl95nm6v/LkYP3mpmcEuwi0xOA==",
+		"@oxc-node/core-win32-ia32-msvc@1.3.0": {
+			"integrity": "sha512-1canupK7io83S54ObUKXeaS2QUOfnNp8LvE+z3wOBeMewlu6lG4OoSg/57YvAr3eX+sQBqKJZQMePJYMQQ3ORg==",
 			"cpu": ["ia32"],
 			"os": ["win32"],
 			"optional": true,
 		},
 
-		"@oxc-node/core-win32-x64-msvc@1.2.1": {
-			"integrity": "sha512-5z/u016yVLn1OrhEFQ6I+mJJD7IV/G6cBDECWHHl1+byMidBXvgMTVVTwKRzG+/qcl2KLvHRMi+7Qa01LgJAKA==",
+		"@oxc-node/core-win32-x64-msvc@1.3.0": {
+			"integrity": "sha512-uCBKidFahbpoPX+rtaJ4PDldFRH3p7WFE8N7MQKedEq2AWCWGaWfkXfdMoBECf82a448usyd9Sil6awsGZ/vPQ==",
 			"cpu": ["x64"],
 			"os": ["win32"],
 			"optional": true,
 		},
 
-		"@oxc-node/core@1.2.1": {
-			"integrity": "sha512-+1p2nIgASDGUWwyqjcjUOio2A6HH791YPvk4sklEzJVzERHwK07kM5r6zMHfhaYqzj0DQJjbDCBmSP9ogQdgLw==",
+		"@oxc-node/core@1.3.0": {
+			"integrity": "sha512-cR3MGI6xBUbnZ5PPbIAWehii1x8/Ub1C13urqt77E7V/+7a9RxzzLtxi10auv6FWizjmQablV4rl67iAJ/BhMw==",
 			"dependencies": {
 				"pirates": "4.0.7",
 			},
 			"optionalDependencies": {
-				"@oxc-node/core-android-arm-eabi": "1.2.1",
-				"@oxc-node/core-android-arm64": "1.2.1",
-				"@oxc-node/core-darwin-arm64": "1.2.1",
-				"@oxc-node/core-darwin-x64": "1.2.1",
-				"@oxc-node/core-freebsd-x64": "1.2.1",
-				"@oxc-node/core-linux-arm-gnueabihf": "1.2.1",
-				"@oxc-node/core-linux-arm64-gnu": "1.2.1",
-				"@oxc-node/core-linux-arm64-musl": "1.2.1",
-				"@oxc-node/core-linux-ppc64-gnu": "1.2.1",
-				"@oxc-node/core-linux-s390x-gnu": "1.2.1",
-				"@oxc-node/core-linux-x64-gnu": "1.2.1",
-				"@oxc-node/core-linux-x64-musl": "1.2.1",
-				"@oxc-node/core-openharmony-arm64": "1.2.1",
-				"@oxc-node/core-wasm32-wasi": "1.2.1",
-				"@oxc-node/core-win32-arm64-msvc": "1.2.1",
-				"@oxc-node/core-win32-ia32-msvc": "1.2.1",
-				"@oxc-node/core-win32-x64-msvc": "1.2.1",
+				"@oxc-node/core-android-arm-eabi": "1.3.0",
+				"@oxc-node/core-android-arm64": "1.3.0",
+				"@oxc-node/core-darwin-arm64": "1.3.0",
+				"@oxc-node/core-darwin-x64": "1.3.0",
+				"@oxc-node/core-freebsd-x64": "1.3.0",
+				"@oxc-node/core-linux-arm-gnueabihf": "1.3.0",
+				"@oxc-node/core-linux-arm64-gnu": "1.3.0",
+				"@oxc-node/core-linux-arm64-musl": "1.3.0",
+				"@oxc-node/core-linux-ppc64-gnu": "1.3.0",
+				"@oxc-node/core-linux-s390x-gnu": "1.3.0",
+				"@oxc-node/core-linux-x64-gnu": "1.3.0",
+				"@oxc-node/core-linux-x64-musl": "1.3.0",
+				"@oxc-node/core-openharmony-arm64": "1.3.0",
+				"@oxc-node/core-wasm32-wasi": "1.3.0",
+				"@oxc-node/core-win32-arm64-msvc": "1.3.0",
+				"@oxc-node/core-win32-ia32-msvc": "1.3.0",
+				"@oxc-node/core-win32-x64-msvc": "1.3.0",
 			},
 		},
 
@@ -1559,8 +1559,24 @@ snapshots:
 			"optional": true,
 		},
 
+		"@oxfmt/binding-android-arm-eabi@0.85.0": {
+			"integrity": "sha512-6tyW4kKmBnvVZ05yTbpeKCg+OuoyxQQk1rrDJ/C6wp6cygwozUP8VXQJcLJNZFZv+hzmHhM9gaTsRR1vQETGUQ==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["arm"],
+			"os": ["android"],
+			"optional": true,
+		},
+
 		"@oxfmt/binding-android-arm64@0.84.0": {
 			"integrity": "sha512-eF046IAZA5fBPuOdN5rn7ytI5SBLENEI2GsQ0VNoFlc9mYKzgasVlGtKoLtG9jVM/K/dQaTt72kjysW3sab1NA==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["arm64"],
+			"os": ["android"],
+			"optional": true,
+		},
+
+		"@oxfmt/binding-android-arm64@0.85.0": {
+			"integrity": "sha512-NHBD/trz5UXRZBY1mLzmI+DwrNp+N7Te4rZZWp9mpm9t3uDPtvMVOkEm3PNsDBQTimhslibCj7sxeHsDZnkzCg==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
 			"cpu": ["arm64"],
 			"os": ["android"],
@@ -1575,8 +1591,24 @@ snapshots:
 			"optional": true,
 		},
 
+		"@oxfmt/binding-darwin-arm64@0.85.0": {
+			"integrity": "sha512-9xo3DZPkFp3x0/7XWYm/7FxBkEULBw6J0o2vGSiVt8LRukjd9AfspBMdY1DRF49ZDvXCEpprf72pTc2uaMCG9g==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["arm64"],
+			"os": ["darwin"],
+			"optional": true,
+		},
+
 		"@oxfmt/binding-darwin-x64@0.84.0": {
 			"integrity": "sha512-igLkkSgEMD7qvHXNZoDBgLvTNqMprfJeyTgK8qf2yuNPeRcnqK3Pmj4UQkWlatiUUyA0470q0SgV9bIt9oXgxg==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["x64"],
+			"os": ["darwin"],
+			"optional": true,
+		},
+
+		"@oxfmt/binding-darwin-x64@0.85.0": {
+			"integrity": "sha512-2yDCpp89BUj0CzJ4OyR+taUgK+qQvUdcDaTFSk9Xk6VDjghLAe+tXBfoRzQ1DA1XnYI0ZSRUIFed+3h2Zmlpjw==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
 			"cpu": ["x64"],
 			"os": ["darwin"],
@@ -1591,8 +1623,24 @@ snapshots:
 			"optional": true,
 		},
 
+		"@oxfmt/binding-freebsd-x64@0.85.0": {
+			"integrity": "sha512-/Pn2qee+pUuBTbiFaB+J/aGSxLn0YwDukAbMG1gwKpxImcFdR1US5zw4a5jHqmIVyX5/5SBYoswPLnZ8jA+pCA==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["x64"],
+			"os": ["freebsd"],
+			"optional": true,
+		},
+
 		"@oxfmt/binding-linux-arm-gnueabihf@0.84.0": {
 			"integrity": "sha512-driY1HgyHQhaahadFNkOK05Ijol1pfesUjfcLThAVT0w2s9Y9j3/hF1CuoEZSQbCr23GpnDTFZYVVErFz08cVw==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["arm"],
+			"os": ["linux"],
+			"optional": true,
+		},
+
+		"@oxfmt/binding-linux-arm-gnueabihf@0.85.0": {
+			"integrity": "sha512-eGtsJ3VXIIHoHjAiezdp1TX5zMmIMNh93wAZyART3gV4EOCuly92uIdMSHGNIa00aMmHIlfSFXO5BPuLiPU4xQ==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
 			"cpu": ["arm"],
 			"os": ["linux"],
@@ -1607,8 +1655,25 @@ snapshots:
 			"optional": true,
 		},
 
+		"@oxfmt/binding-linux-arm-musleabihf@0.85.0": {
+			"integrity": "sha512-CvZp1y1aAR1xzT8uwwLwee8OnucIbmU95y3Ft6d8AVMQXhRuoIZiOZ4dEFZ8BQ6zpygqP3gRqD27+7wAqhR9/Q==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["arm"],
+			"os": ["linux"],
+			"optional": true,
+		},
+
 		"@oxfmt/binding-linux-arm64-gnu@0.84.0": {
 			"integrity": "sha512-vXxxMKxUKT6hppZ0NVbIL8vRKthDCrB96x4mI08QsQjmJQCuoEL0Habvl0CbtX7c/v5CVcpn8mmY6m/wJ4v1Fg==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["arm64"],
+			"os": ["linux"],
+			"libc": ["glibc"],
+			"optional": true,
+		},
+
+		"@oxfmt/binding-linux-arm64-gnu@0.85.0": {
+			"integrity": "sha512-LxNzxgd2lraJyaTBe++uPWx7rr8JmN5MVGHQid+G31O3fWJ/ez5Nxew/k7xvxLv9inaMBGsriwAfHOEB1Ra7Uw==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
 			"cpu": ["arm64"],
 			"os": ["linux"],
@@ -1625,8 +1690,26 @@ snapshots:
 			"optional": true,
 		},
 
+		"@oxfmt/binding-linux-arm64-musl@0.85.0": {
+			"integrity": "sha512-ES4OyZObpx16OlUK20xAiJw4Ercd9v6L6BYK8nOiZ5/6fUb1gsI5sSaECvhnPBLqAaqCrFPZNneA8cvId+NlyA==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["arm64"],
+			"os": ["linux"],
+			"libc": ["musl"],
+			"optional": true,
+		},
+
 		"@oxfmt/binding-linux-ppc64-gnu@0.84.0": {
 			"integrity": "sha512-6CuAnkGFTGf9T3WmnUmvBpztxyArOQmc82nOhz8QvGazsVf+S3IwUWM164EPdfQDZtNm8tVJ9fex1KMc/h/iVw==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["ppc64"],
+			"os": ["linux"],
+			"libc": ["glibc"],
+			"optional": true,
+		},
+
+		"@oxfmt/binding-linux-ppc64-gnu@0.85.0": {
+			"integrity": "sha512-vAY1rnYU/mD4EX4h5CnVqxZDHGXmP4SiDmQDDtFOFgbQHJrDtPiHy31kURsWoiUUFziw9uqdNFlHanLViRIhvg==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
 			"cpu": ["ppc64"],
 			"os": ["linux"],
@@ -1643,8 +1726,26 @@ snapshots:
 			"optional": true,
 		},
 
+		"@oxfmt/binding-linux-riscv64-gnu@0.85.0": {
+			"integrity": "sha512-9aAUwvrDkcc8juGXseXzemIAh8ImB6cxc/YJj7nhkrbjqb00XkOmNztSCSkGA8Nhhght2BemlqBtY9L6h6BOWQ==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["riscv64"],
+			"os": ["linux"],
+			"libc": ["glibc"],
+			"optional": true,
+		},
+
 		"@oxfmt/binding-linux-riscv64-musl@0.84.0": {
 			"integrity": "sha512-0ucRtYRQQsQgiMyZVwSAZc1lNgB86m//GWfr1DPy8zfK8KEZh48Jgt4wNjUlnI9uoDtmGnTtJLmEMgDOnto5Bw==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["riscv64"],
+			"os": ["linux"],
+			"libc": ["musl"],
+			"optional": true,
+		},
+
+		"@oxfmt/binding-linux-riscv64-musl@0.85.0": {
+			"integrity": "sha512-uqsbMOUDVmiZsJKtdNIGJ6bDxM+1RFBj29wh0jRHFo3ZN9iRn8EIAH1URrdAqQjW3iOc3wliru85Iy/5TiilWQ==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
 			"cpu": ["riscv64"],
 			"os": ["linux"],
@@ -1661,8 +1762,26 @@ snapshots:
 			"optional": true,
 		},
 
+		"@oxfmt/binding-linux-s390x-gnu@0.85.0": {
+			"integrity": "sha512-mZoCDgNl3uwvzubwtHOUQ1VMWa87g7rOKVQEPygLCSkU/FpL79EfvISlElQWk4q2pSlFYySC8i6HiISRwMlt7Q==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["s390x"],
+			"os": ["linux"],
+			"libc": ["glibc"],
+			"optional": true,
+		},
+
 		"@oxfmt/binding-linux-x64-gnu@0.84.0": {
 			"integrity": "sha512-s7kT/gcE/tpVxhYxWjTnzgGPW9P4pgI4e6bCf9pRq+hqtZdPy7mfn6+nzARz5LFFNZn4rD35E7Kz60yOfsp1MQ==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["x64"],
+			"os": ["linux"],
+			"libc": ["glibc"],
+			"optional": true,
+		},
+
+		"@oxfmt/binding-linux-x64-gnu@0.85.0": {
+			"integrity": "sha512-KS0ry7CUHulRxoQTeHwzKjfJuojwPswQ8SFa8DOUVVYfTLyyyVZsVBqs1vmLQeM3Y0JoIKAydnk0rwncCVmd2w==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
 			"cpu": ["x64"],
 			"os": ["linux"],
@@ -1679,8 +1798,25 @@ snapshots:
 			"optional": true,
 		},
 
+		"@oxfmt/binding-linux-x64-musl@0.85.0": {
+			"integrity": "sha512-tH3gF+tLjR5EN0KdalpEA5zsGNiihopeQHrBgmxmCQayc+l3Zh2eDcf5if3S2TarHKCMQ6ZeVGP0nE45Y8WBSA==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["x64"],
+			"os": ["linux"],
+			"libc": ["musl"],
+			"optional": true,
+		},
+
 		"@oxfmt/binding-openharmony-arm64@0.84.0": {
 			"integrity": "sha512-BlPy6DbULTGIXdoM34o/1anD+/Q36DOjR3HhEZykFgEWigC0SHSYXM8YwsLEeBgf7qJiS/yhzslnh85079REgQ==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["arm64"],
+			"os": ["openharmony"],
+			"optional": true,
+		},
+
+		"@oxfmt/binding-openharmony-arm64@0.85.0": {
+			"integrity": "sha512-V/OmQvQmPJm7BJkonlxL/eqXEhtaJ0CdBynTWHspocc4rX+hBPauB+ZTFHbBxwpaToFhJvlsdC5kecp13/GrfA==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
 			"cpu": ["arm64"],
 			"os": ["openharmony"],
@@ -1695,8 +1831,24 @@ snapshots:
 			"optional": true,
 		},
 
+		"@oxfmt/binding-win32-arm64-msvc@0.85.0": {
+			"integrity": "sha512-+3zc6PG8QeikfKa1WmKwuNzRgmL/4aA5HYC5oUYv/FhGeJnGM8U0s2IfMn2+ABtsEzHJYxPS6m1BQlRIC+R3uQ==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["arm64"],
+			"os": ["win32"],
+			"optional": true,
+		},
+
 		"@oxfmt/binding-win32-ia32-msvc@0.84.0": {
 			"integrity": "sha512-G+kBfMBh9nhNNzNcccAXimhgLyPxjmB9zkHVOEmvlrWAFn3gTlB/RP72bTFyxbuPedYAA7TL4ftr5ILnBSKpOQ==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["ia32"],
+			"os": ["win32"],
+			"optional": true,
+		},
+
+		"@oxfmt/binding-win32-ia32-msvc@0.85.0": {
+			"integrity": "sha512-24K1mDMum8if7zVD+a7aL62TOqfguHP79SGLYKILMWFYVgosXCu4L+IeBt3P0kRWDfmYO7J5aQqkHUg2Cd7OMA==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
 			"cpu": ["ia32"],
 			"os": ["win32"],
@@ -1711,10 +1863,34 @@ snapshots:
 			"optional": true,
 		},
 
+		"@oxfmt/binding-win32-x64-msvc@0.85.0": {
+			"integrity": "sha512-xsEy9ma+fOX7GJ2121hxnEdeb/JPhSH+5K4w0TYjzCLrPoIStvbtuYlWv/f1y9B9jOU0hqDmDtGarnQ69jYb+g==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["x64"],
+			"os": ["win32"],
+			"optional": true,
+		},
+
+		"@oxlint/binding-android-arm-eabi@1.100.0": {
+			"integrity": "sha512-YGqFOt8pmJcA1s786dJQ2Q6qZJnhFMdyXHIePibyTOyLiGAVau7vZCmXYPi/OUP/hVb3dOYB0OYZgfjOWFL2Wg==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["arm"],
+			"os": ["android"],
+			"optional": true,
+		},
+
 		"@oxlint/binding-android-arm-eabi@1.99.0": {
 			"integrity": "sha512-eUYXRcx2R1OH1psDqbeWpnxuMtLEbzUxG3eYCdvXy3hXwh/AyWGvtjrb2jYIgbYIt2L2MbLfx5kZgH4RBgVb1w==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
 			"cpu": ["arm"],
+			"os": ["android"],
+			"optional": true,
+		},
+
+		"@oxlint/binding-android-arm64@1.100.0": {
+			"integrity": "sha512-3G3R4tuXuf40g/EvwJoUNAsoWZg5aPxu3s3WT9bskipjXCPyKvXgjH3QKJY5S9nW/CekHStIswTBjRwEKANsTA==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["arm64"],
 			"os": ["android"],
 			"optional": true,
 		},
@@ -1727,10 +1903,26 @@ snapshots:
 			"optional": true,
 		},
 
+		"@oxlint/binding-darwin-arm64@1.100.0": {
+			"integrity": "sha512-mvGRsD//gHfd2dm+OVzg2AwkIZ9vALyvuILlEq/0ffarsabUt8KjeRhIBlhUcreeDUHD2huc6/34o3bnttB0/g==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["arm64"],
+			"os": ["darwin"],
+			"optional": true,
+		},
+
 		"@oxlint/binding-darwin-arm64@1.99.0": {
 			"integrity": "sha512-nuVgl3QwGbQjRD10A776x0HVtJC7YlMQZO63IoGeCmKsxshb+hszANQBiVUUfzlV0wWewSyZGpor206uJziVHA==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
 			"cpu": ["arm64"],
+			"os": ["darwin"],
+			"optional": true,
+		},
+
+		"@oxlint/binding-darwin-x64@1.100.0": {
+			"integrity": "sha512-J99xY4p1P3f+wAMsHOjqk6EBl+RBkG7kxjBiHNZNFzUMpowOmayjy3+mPbDFQwegv5qf1dAyANcfyQXIB5XnvQ==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["x64"],
 			"os": ["darwin"],
 			"optional": true,
 		},
@@ -1743,6 +1935,14 @@ snapshots:
 			"optional": true,
 		},
 
+		"@oxlint/binding-freebsd-x64@1.100.0": {
+			"integrity": "sha512-sSUqSXzBAU3m3QMye2eT04kUaW+QLjPd8JEo5XJEeKLD93JMHLgclBYnxHdi8ZD5i6wv10H52e1GX4Ba2jmPrA==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["x64"],
+			"os": ["freebsd"],
+			"optional": true,
+		},
+
 		"@oxlint/binding-freebsd-x64@1.99.0": {
 			"integrity": "sha512-mx75aJt/+Evs9vTdZvor+HYp+QS3mtIayqIdk7VggnMmrA0phY4nVLWZTyLeBaI74Eilu3M7lhcpkcK9sWkfkQ==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
@@ -1751,8 +1951,24 @@ snapshots:
 			"optional": true,
 		},
 
+		"@oxlint/binding-linux-arm-gnueabihf@1.100.0": {
+			"integrity": "sha512-F5VBHH811BMY+RoppK5Htr9QAQBm3njRNyEdXZj2PtlbeaqLI6USGsiS3ZWQcdXciS6Hj+SCp01BvElF1GAblA==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["arm"],
+			"os": ["linux"],
+			"optional": true,
+		},
+
 		"@oxlint/binding-linux-arm-gnueabihf@1.99.0": {
 			"integrity": "sha512-ew5iY1dYG90Q/EmfiKkFmgH5C/R7HmSz0EyvoqLjLx/o3wSib8ChSsA3Zhz49SibbNHi29YglD9fHQC0pIWNLg==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["arm"],
+			"os": ["linux"],
+			"optional": true,
+		},
+
+		"@oxlint/binding-linux-arm-musleabihf@1.100.0": {
+			"integrity": "sha512-eF5bNPLJtDuS7xmUXmlz8L5MVGEb3eqSc5OrPhWNHtO/TH/q+eqtGBmnwKMynqY378vcD1r25hjtF69no23drg==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
 			"cpu": ["arm"],
 			"os": ["linux"],
@@ -1767,12 +1983,30 @@ snapshots:
 			"optional": true,
 		},
 
+		"@oxlint/binding-linux-arm64-gnu@1.100.0": {
+			"integrity": "sha512-k+y6SVvT5LyxExAWeGCVOTwESwchMnOUnHIv4wOMJD/kZVUYe7xF5Sv4aLR+isRM+vtsHwL+eMJcrvlx2ewjWg==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["arm64"],
+			"os": ["linux"],
+			"libc": ["glibc"],
+			"optional": true,
+		},
+
 		"@oxlint/binding-linux-arm64-gnu@1.99.0": {
 			"integrity": "sha512-esHgJhagJBzHEqBS1H6Grg4TZrZ79TWxHG+Y66Sn45qsR4R0srjkzHwbdKwaQQ3qr/fn97/t3cKzVlb6hqdsrQ==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
 			"cpu": ["arm64"],
 			"os": ["linux"],
 			"libc": ["glibc"],
+			"optional": true,
+		},
+
+		"@oxlint/binding-linux-arm64-musl@1.100.0": {
+			"integrity": "sha512-FnAebw9shSHtKdVs64SIRFbmdWGuPS1zTWq4ychp+vE059MWWXdg4Giq5QsZqwUofDkhLmNZ2wSQCaA2JUrLHA==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["arm64"],
+			"os": ["linux"],
+			"libc": ["musl"],
 			"optional": true,
 		},
 
@@ -1785,10 +2019,28 @@ snapshots:
 			"optional": true,
 		},
 
+		"@oxlint/binding-linux-ppc64-gnu@1.100.0": {
+			"integrity": "sha512-zLtRhW6JzjrLB7jHm2vf/+jj/7oEQZ8CP86fR5zBzB97Nwir50pVEJ2nMQvX8NFRmA2kSYeWGBzMe9n/ltg/ug==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["ppc64"],
+			"os": ["linux"],
+			"libc": ["glibc"],
+			"optional": true,
+		},
+
 		"@oxlint/binding-linux-ppc64-gnu@1.99.0": {
 			"integrity": "sha512-/zSSwhSZrCvIN3nD8Xd7bpfjVmbScZNyhzN1ncmBViZcdYmEYHbDZ8ZLfyOKvHxyb8ciH2kNbIf95JI7HmNv7Q==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
 			"cpu": ["ppc64"],
+			"os": ["linux"],
+			"libc": ["glibc"],
+			"optional": true,
+		},
+
+		"@oxlint/binding-linux-riscv64-gnu@1.100.0": {
+			"integrity": "sha512-rZnHhBPJfjsk6XMUav1wyBcq6gwVpqKP0RoGRLHKbICIyfPWfsxQ2ed0Qf96M23wwRKTN14KqqEci0kFvu/H8Q==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["riscv64"],
 			"os": ["linux"],
 			"libc": ["glibc"],
 			"optional": true,
@@ -1803,6 +2055,15 @@ snapshots:
 			"optional": true,
 		},
 
+		"@oxlint/binding-linux-riscv64-musl@1.100.0": {
+			"integrity": "sha512-L3C2YfQhCqLHMvAUiv5TyI2m0UGmusINkMI43bD5QlZR6HWMb7PPSz8DZx23jRBtXG9xgJ4ZYaOkDkyEifI2QA==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["riscv64"],
+			"os": ["linux"],
+			"libc": ["musl"],
+			"optional": true,
+		},
+
 		"@oxlint/binding-linux-riscv64-musl@1.99.0": {
 			"integrity": "sha512-sG2paVBWEeI4eU1Ev1GYxeSXpgzh4QmJe9pP/ISjwj7E8ZvTfoRC8G3McE6oaQjMFM8NXZw3cdub0ptsqWCu4w==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
@@ -1812,10 +2073,28 @@ snapshots:
 			"optional": true,
 		},
 
+		"@oxlint/binding-linux-s390x-gnu@1.100.0": {
+			"integrity": "sha512-0r0Jy8nKT2gQpDetALJgHEaCsYtgVqCOWO+UhuAkYqkmp/saR7guB+sHLYEURlGtMN2csH46dDliHVQ/jPxY5w==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["s390x"],
+			"os": ["linux"],
+			"libc": ["glibc"],
+			"optional": true,
+		},
+
 		"@oxlint/binding-linux-s390x-gnu@1.99.0": {
 			"integrity": "sha512-ibUY1uWl/xEUQug1GOJj74ML3cYtKqWPg3Jqf8ev/10eTXVZHdI9FuUhU06KUe64kv32+ZTx694N8sbcTQAOnQ==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
 			"cpu": ["s390x"],
+			"os": ["linux"],
+			"libc": ["glibc"],
+			"optional": true,
+		},
+
+		"@oxlint/binding-linux-x64-gnu@1.100.0": {
+			"integrity": "sha512-N7f+W9ZaMYWieMmddqb5jexOiJMgS+tiroCaQq6JjlIDHFsjJp6C+EKpi4pDj6qnxcLr7rDw7sE0wQL1b2m+tg==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["x64"],
 			"os": ["linux"],
 			"libc": ["glibc"],
 			"optional": true,
@@ -1830,12 +2109,29 @@ snapshots:
 			"optional": true,
 		},
 
+		"@oxlint/binding-linux-x64-musl@1.100.0": {
+			"integrity": "sha512-hAMSud8Z/IvXs6h41x3L6lMJ5aQD53gMzejEOzBjBVOBr4nlffoQv9d9ofX86GD55McnZBZWP66o34h007HF7w==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["x64"],
+			"os": ["linux"],
+			"libc": ["musl"],
+			"optional": true,
+		},
+
 		"@oxlint/binding-linux-x64-musl@1.99.0": {
 			"integrity": "sha512-ZRl+BFUVYt5g/8H/QxWiqyGTr0o8Kty8N/qQZWHDBi3FSAessR0ODjC5H1c0KG/0MyXAuW/n7ROfyf0Kgm6vtQ==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
 			"cpu": ["x64"],
 			"os": ["linux"],
 			"libc": ["musl"],
+			"optional": true,
+		},
+
+		"@oxlint/binding-openharmony-arm64@1.100.0": {
+			"integrity": "sha512-jrkBVDVyxZdzQiCuO4nEWyM9QCB5/g55om4BawmkLCPElW5AMGlQLaXadrTXWZmaBH2JqJUbIuHc/Mzj1tT7JQ==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["arm64"],
+			"os": ["openharmony"],
 			"optional": true,
 		},
 
@@ -1847,6 +2143,14 @@ snapshots:
 			"optional": true,
 		},
 
+		"@oxlint/binding-win32-arm64-msvc@1.100.0": {
+			"integrity": "sha512-7y+X2ls5l5vvtQFUkXCD46YS1vtfmi/jLqE85Dqf5dW9VirO93CHmNcqSE8GZhaJSIoynnxseUz7TvK1gNus0Q==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["arm64"],
+			"os": ["win32"],
+			"optional": true,
+		},
+
 		"@oxlint/binding-win32-arm64-msvc@1.99.0": {
 			"integrity": "sha512-e0QK2h+xPRjbxvImMiSJ8cO7easvtr+34hSyzWh1llhvS9g5RtwoZ8zKC8tP3iqSwiataUqy0dVN6o/3ViA12g==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
@@ -1855,10 +2159,26 @@ snapshots:
 			"optional": true,
 		},
 
+		"@oxlint/binding-win32-ia32-msvc@1.100.0": {
+			"integrity": "sha512-qHtrj8M+hks0YBSsow8SUM/Tz3OXdPwsR7WQbKaf2t37r6oVZsoHYj/UIevLeHc7JfGzsL2YLibh+k0idgbb6A==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["ia32"],
+			"os": ["win32"],
+			"optional": true,
+		},
+
 		"@oxlint/binding-win32-ia32-msvc@1.99.0": {
 			"integrity": "sha512-LyN3w9BtJrkggacsffwNXLJKvx+ydveygD0hF4A/XbTnyvHBTY6NU8499rjhI3hCJjgbgDpcCVNx0vFY8i6paw==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
 			"cpu": ["ia32"],
+			"os": ["win32"],
+			"optional": true,
+		},
+
+		"@oxlint/binding-win32-x64-msvc@1.100.0": {
+			"integrity": "sha512-SZuxZpXZpK80I6aLa4YzV3U7CQwTpaw9yMLa0Gf7MDxD+qO3TMFbM2yZtAdiF/4SR00rYQbJN0jeg6JHf2jxCQ==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"cpu": ["x64"],
 			"os": ["win32"],
 			"optional": true,
 		},
@@ -2124,7 +2444,7 @@ snapshots:
 				},
 				"oxlint": {
 					"specifier": "^1.55.0",
-					"version": "1.99.0",
+					"version": "1.100.0",
 					"optional": true,
 				},
 			},
@@ -4668,6 +4988,109 @@ snapshots:
 				"@oxfmt/binding-win32-arm64-msvc": "0.84.0",
 				"@oxfmt/binding-win32-ia32-msvc": "0.84.0",
 				"@oxfmt/binding-win32-x64-msvc": "0.84.0",
+			},
+		},
+
+		"oxfmt@0.85.0": {
+			"integrity": "sha512-jKCWkjUuYkm8mZRowQqLP/CKBRPChrnZgLLarKayiaENM7KRyQBjSndmIemOYczrgszebB83Pn8O0x37Lm3enQ==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"hasBin": true,
+			"peerDependencies": {
+				"@astrojs/compiler-rs": {
+					"specifier": "^0.5.0 || ^0.6.0",
+					"optional": true,
+				},
+				"@types/astrojs__compiler-rs": {
+					"specifier": "*",
+					"optional": true,
+				},
+				"@types/svelte": {
+					"specifier": "*",
+					"optional": true,
+				},
+				"@types/vite-plus": {
+					"specifier": "*",
+					"optional": true,
+				},
+				"svelte": {
+					"specifier": "^5.0.0",
+					"optional": true,
+				},
+				"vite-plus": {
+					"specifier": "*",
+					"version": "1.12.0",
+					"optional": true,
+				},
+			},
+			"dependencies": {
+				"tinypool": "2.2.0",
+			},
+			"optionalDependencies": {
+				"@oxfmt/binding-android-arm-eabi": "0.85.0",
+				"@oxfmt/binding-android-arm64": "0.85.0",
+				"@oxfmt/binding-darwin-arm64": "0.85.0",
+				"@oxfmt/binding-darwin-x64": "0.85.0",
+				"@oxfmt/binding-freebsd-x64": "0.85.0",
+				"@oxfmt/binding-linux-arm-gnueabihf": "0.85.0",
+				"@oxfmt/binding-linux-arm-musleabihf": "0.85.0",
+				"@oxfmt/binding-linux-arm64-gnu": "0.85.0",
+				"@oxfmt/binding-linux-arm64-musl": "0.85.0",
+				"@oxfmt/binding-linux-ppc64-gnu": "0.85.0",
+				"@oxfmt/binding-linux-riscv64-gnu": "0.85.0",
+				"@oxfmt/binding-linux-riscv64-musl": "0.85.0",
+				"@oxfmt/binding-linux-s390x-gnu": "0.85.0",
+				"@oxfmt/binding-linux-x64-gnu": "0.85.0",
+				"@oxfmt/binding-linux-x64-musl": "0.85.0",
+				"@oxfmt/binding-openharmony-arm64": "0.85.0",
+				"@oxfmt/binding-win32-arm64-msvc": "0.85.0",
+				"@oxfmt/binding-win32-ia32-msvc": "0.85.0",
+				"@oxfmt/binding-win32-x64-msvc": "0.85.0",
+			},
+		},
+
+		"oxlint@1.100.0": {
+			"integrity": "sha512-H4qvhfPkVKiO5sA2WH3eE9u2fqd+222aNgyY4lAH7RxtantE5LC1XR47lS6nvD53OTFADyifrVwMB2/+GIiymA==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"hasBin": true,
+			"peerDependencies": {
+				"@types/oxlint-tsgolint": {
+					"specifier": "*",
+					"optional": true,
+				},
+				"@types/vite-plus": {
+					"specifier": "*",
+					"optional": true,
+				},
+				"oxlint-tsgolint": {
+					"specifier": ">=7.0.2008",
+					"optional": true,
+				},
+				"vite-plus": {
+					"specifier": "*",
+					"version": "1.12.0",
+					"optional": true,
+				},
+			},
+			"optionalDependencies": {
+				"@oxlint/binding-android-arm-eabi": "1.100.0",
+				"@oxlint/binding-android-arm64": "1.100.0",
+				"@oxlint/binding-darwin-arm64": "1.100.0",
+				"@oxlint/binding-darwin-x64": "1.100.0",
+				"@oxlint/binding-freebsd-x64": "1.100.0",
+				"@oxlint/binding-linux-arm-gnueabihf": "1.100.0",
+				"@oxlint/binding-linux-arm-musleabihf": "1.100.0",
+				"@oxlint/binding-linux-arm64-gnu": "1.100.0",
+				"@oxlint/binding-linux-arm64-musl": "1.100.0",
+				"@oxlint/binding-linux-ppc64-gnu": "1.100.0",
+				"@oxlint/binding-linux-riscv64-gnu": "1.100.0",
+				"@oxlint/binding-linux-riscv64-musl": "1.100.0",
+				"@oxlint/binding-linux-s390x-gnu": "1.100.0",
+				"@oxlint/binding-linux-x64-gnu": "1.100.0",
+				"@oxlint/binding-linux-x64-musl": "1.100.0",
+				"@oxlint/binding-openharmony-arm64": "1.100.0",
+				"@oxlint/binding-win32-arm64-msvc": "1.100.0",
+				"@oxlint/binding-win32-ia32-msvc": "1.100.0",
+				"@oxlint/binding-win32-x64-msvc": "1.100.0",
 			},
 		},
 
