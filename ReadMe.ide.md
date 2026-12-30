@@ -81,15 +81,13 @@ die Anzahl der Anfragen pro Monat aufgebraucht ist, wird nach folgenden Zeiten z
 - https://vscodecandothat.com: Kurze Videos zu VS Code
 - https://www.youtube.com/watch?v=beNIDKgdzwQ: Video für Debugging
 
-### Einstellungen
+## Einstellungen bei VS Code
 
-Man öffnet die Einstellungen über das Icon am linken Rand ganz unten und wählt den
-Menüpunkt `Einstellungen` oder `Settings`. Danach im Suchfeld folgendes eingeben
-und jeweils den Haken setzen:
+Man öffnet die Einstellungen über das Icon am linken Rand ganz unten und wählt den Menüpunkt
+`Einstellungen` oder `Settings`. Danach im Suchfeld folgendes eingeben und jeweils den Haken setzen:
 
 - editor.foldingImportsByDefault
-- eslint.enable
-- typescript.inlayHints.variableTypes.enabled
-- typescript.inlayHints.propertyDeclarationTypes.enabled
-- typescript.inlayHints.parameterTypes.enabled
-- typescript.inlayHints.functionLikeReturnTypes.enabled
+- js/ts.inlayHints.variableTypes.enabled
+- js/ts.inlayHints.propertyDeclarationTypes.enabled
+- js/ts.inlayHints.parameterTypes.enabled
+- js/ts.inlayHints.functionLikeReturnTypes.enabled
