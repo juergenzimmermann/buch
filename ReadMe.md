@@ -149,19 +149,19 @@ erstellt wurde, kann man mit _Hadolint_ überprüfen.
 
 ```shell
     # Hardened Image mit Debian 13 (Trixie) slim
-    Get-Content Dockerfile | docker run --rm --interactive hadolint/hadolint:v2.15.1-debian
+    Get-Content Dockerfile | docker run --rm --interactive hadolint/hadolint:v2.19.0-debian
     docker build bake
 
     # Debian Trixie slim
-    Get-Content Dockerfile.trixie | docker run --rm --interactive hadolint/hadolint:v2.15.1-debian
+    Get-Content Dockerfile.trixie | docker run --rm --interactive hadolint/hadolint:v2.19.0-debian
     docker build bake trixie
 
     # Alpine
-    Get-Content Dockerfile.alpine | docker run --rm --interactive hadolint/hadolint:v2.15.1-debian
+    Get-Content Dockerfile.alpine | docker run --rm --interactive hadolint/hadolint:v2.19.0-debian
     docker build bake alpine
 
     # Bun
-    Get-Content Dockerfile.bun | docker run --rm --interactive hadolint/hadolint:v2.15.1-debian
+    Get-Content Dockerfile.bun | docker run --rm --interactive hadolint/hadolint:v2.19.0-debian
     docker build bake bun
 ```
 

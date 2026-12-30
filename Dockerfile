@@ -20,8 +20,8 @@
 #               ggf. --progress=plain
 #               ggf. --no-cache
 #
-#           Windows:   Get-Content Dockerfile | docker run --rm --interactive hadolint/hadolint:v2.18.0-debian
-#           macOS:     cat Dockerfile | docker run --rm --interactive hadolint/hadolint:v2.18.0-debian
+#           Windows:   Get-Content Dockerfile | docker run --rm --interactive hadolint/hadolint:v2.19.0-debian
+#           macOS:     cat Dockerfile | docker run --rm --interactive hadolint/hadolint:v2.19.0-debian
 #
 #           docker debug juergenzimmermann/buch:2027.4.1-hardened
 #           docker network ls
