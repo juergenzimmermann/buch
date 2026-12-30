@@ -41,6 +41,7 @@ const BuchSchema = z.strictObject({
     rabatt: z.number().gt(0).lt(1).optional(),
     lieferbar: z.boolean().optional(),
     // TODO Zod verwendet den Konstruktor von Date, so dass 2025-02-30 zu 2025-03-02 wird
+    // coerce() fuer implizite Konvertierung
     datum: z.coerce.date().optional(),
     homepage: z.httpUrl().optional(),
     schlagwoerter: z.array(z.string()).optional(),
