@@ -38,8 +38,8 @@ poolIdleTimeoutMillis = 30000
 poolConnectionTimeoutMillis = 5000
 
 [db.dev]
-#admin = "postgres"
 populate = true
+#admin = "postgres"
 log = true
 
 [keycloak]

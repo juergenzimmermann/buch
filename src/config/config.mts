@@ -99,8 +99,8 @@ export const ConfigSchema = z.object({
         poolConnectionTimeoutMillis: z.number().int().min(1_000).default(3_000), // oxlint-disable-line no-magic-numbers
 
         dev: z.object({
-            admin: z.string().default('postgres'),
             populate: z.boolean().default(false),
+            admin: z.string().default('postgres'),
             log: z.boolean().optional(),
         }),
     }),
