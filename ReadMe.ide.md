@@ -91,3 +91,8 @@ Man öffnet die Einstellungen über das Icon am linken Rand ganz unten und wähl
 - js/ts.inlayHints.propertyDeclarationTypes.enabled
 - js/ts.inlayHints.parameterTypes.enabled
 - js/ts.inlayHints.functionLikeReturnTypes.enabled
+
+## Modelle für Grok Build
+
+Laut https://docs.grok.com/build/agents-window/models-and-pricing ist es im _Free Plan_
+nicht möglich "3rd Party Modelle" zu benutzen.
