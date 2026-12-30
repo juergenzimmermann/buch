@@ -242,7 +242,7 @@ snapshots:
 				"oxlint": "1.100.0",
 				"tsrs": "7.1.0",
 				"tsx": "4.23.16",
-				"typedoc-ts7": "0.28.21",
+				"typedoc-ts7": "0.28.24",
 				"typescript": "7.1.2",
 				"vite": "8.5.0-beta.0",
 				"vite-plus": "1.12.0",
@@ -4767,8 +4767,8 @@ snapshots:
 			},
 		},
 
-		"linkify-it@5.0.4": {
-			"integrity": "sha512-LQa75vMl41qm+x6IfNJ36KR9eQwd+aKPJXe7CD1o2OWJvcWdSgN82g6uIO9JA4Z0z6jn5OLe70tcWUP/5OaLlg==",
+		"linkify-it@5.0.5": {
+			"integrity": "sha512-cZMwSM3dmTyx4LasHii3h0FVzDpdTNPnFSGMzYzi9NQYyl3uIUUb/WbqlJsRqILv7YYX7YrgwzxcRY/VIXTCkQ==",
 			"dependencies": {
 				"uc.micro": "2.1.0",
 			},
@@ -4830,7 +4830,7 @@ snapshots:
 			"dependencies": {
 				"argparse": "2.0.1",
 				"entities": "4.5.0",
-				"linkify-it": "5.0.4",
+				"linkify-it": "5.0.5",
 				"mdurl": "2.1.0",
 				"punycode.js": "2.3.1",
 				"uc.micro": "2.1.0",
@@ -5652,8 +5652,8 @@ snapshots:
 			},
 		},
 
-		"typedoc-ts7@0.28.21": {
-			"integrity": "sha512-PyI63L33qMEeBFuY8up0xNVNl02cm9UjpTmun5qfFBMoVTiFKoG0zDqKjpdCUl0UhTB5ypkOtQ0VxTphlJq0Jg==",
+		"typedoc-ts7@0.28.24": {
+			"integrity": "sha512-TNqeFHwgbeASPVBQPB+mskveH+qalealfhYVlcexDilmX4v9vShsGfl3VfsyBV1YEb3kTlEkrUH51GDyLJMsPA==",
 			"engines": {"node": "^20.16.0 || >=22.3.0", "pnpm": ">= 10"},
 			"hasBin": true,
 			"dependencies": {
