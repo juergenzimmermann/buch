@@ -205,10 +205,10 @@ snapshots:
 				"c12": "4.0.0-rc.5",
 				"dotenv": "18.0.10",
 				"drizzle-orm": "1.0.0-rc.6",
-				"figlet": "1.13.2",
+				"figlet": "1.13.3",
 				"graphql": "17.2.0",
 				"graphql-yoga": "6.2.1",
-				"hono": "5.0.6",
+				"hono": "5.0.7",
 				"isbn3": "2.0.14",
 				"jose": "6.3.1",
 				"nodemailer": "11.4.1",
@@ -766,7 +766,7 @@ snapshots:
 				},
 				"hono": {
 					"specifier": "^4 || ^5.0.0-0",
-					"version": "5.0.6",
+					"version": "5.0.7",
 				},
 			},
 		},
@@ -4357,8 +4357,8 @@ snapshots:
 			"integrity": "sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==",
 		},
 
-		"figlet@1.13.2": {
-			"integrity": "sha512-8ZIa2T1vkK5eyt7CfJbJmoixdhiQ0XoYplCoR0sU/vINkNdCzxTVKH7nYECzMeP9hHF7D4Qb/BFcPMbwcdx1/g==",
+		"figlet@1.13.3": {
+			"integrity": "sha512-lGn/33WmAAxbIzKgXG6ZvzDxOVrd8nJEsmwsvNrLWHSh7HeDNoR4+1bMAtUpsxVjL9Uzbd6CHCuAVhNmo+ERgA==",
 			"engines": {"node": ">= 17.0.0"},
 			"hasBin": true,
 			"dependencies": {
@@ -4543,8 +4543,8 @@ snapshots:
 			"integrity": "sha512-7xgomUX6ADmcYzFik0HzAxh/73YlKR9bmFzf51CZwR+b6YtzU2m0u49hQCqV6SvlqIqsaxovfwdvbnsw3b/zpg==",
 		},
 
-		"hono@5.0.6": {
-			"integrity": "sha512-1mYlei4WmYX7vg/+hN1Ok4MLmC2U6quQBOG4xBfwVIuAzmfWMckdF8N7oNqRNZrsGLF7iuhMvvxt660gf/C5SQ==",
+		"hono@5.0.7": {
+			"integrity": "sha512-YZ0M/t5liB3gN9ik2qzVucEixBVRT/Yv3RL4WrQH+LHD1Bkxk3GKaHJ+eAj+4LtLq+2rA1Ce2tsaO2pNW3e5nQ==",
 			"engines": {"node": ">=22.12.0"},
 		},
 
