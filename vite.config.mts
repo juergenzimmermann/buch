@@ -16,6 +16,7 @@
 
 import { type UserConfig, defineConfig } from 'vite-plus';
 import process from 'node:process';
+import stylistic from '@stylistic/eslint-plugin';
 
 // selbst-signiertes Zertifikat
 process.env['NODE_TLS_REJECT_UNAUTHORIZED'] = '0';
@@ -241,7 +242,7 @@ export default defineConfig<UserConfig>({
             'import/named': 'off',
             // https://typescript-eslint.io/troubleshooting/typed-linting/performance#eslint-plugin-import
             'import/namespace': 'off',
-            //'import/newline-after-import': ['error', { exactCount: true }],
+            // 'import/newline-after-import': ['error', { exactCount: true }],
             'import/no-absolute-path': 'error',
             'import/no-commonjs': 'error',
             'import/no-default-export': 'error',
@@ -424,11 +425,14 @@ export default defineConfig<UserConfig>({
             'symbol-description': 'error',
             yoda: ['error', 'never'],
 
+            ...stylistic.configs.recommended.rules,
             '@stylistic/arrow-parens': ['error', 'always'],
             '@stylistic/brace-style': ['error', '1tbs'],
+            '@stylistic/comma-dangle': 'off',
             '@stylistic/curly-newline': 'error',
             '@stylistic/indent': 'off',
             '@stylistic/indent-binary-ops': 'off',
+            '@stylistic/list-style': 'off',
             '@stylistic/member-delimiter-style': [
                 'error',
                 {
@@ -438,9 +442,8 @@ export default defineConfig<UserConfig>({
             '@stylistic/multiline-comment-style': ['error', 'separate-lines'],
             '@stylistic/operator-linebreak': 'off',
             '@stylistic/quote-props': ['error', 'as-needed'],
+            '@stylistic/quotes': ['error', 'single', { avoidEscape: true }],
             '@stylistic/semi': ['error', 'always'],
-
-            // 'regexp/prefer-regexp-exec': 'error',
         },
 
         overrides: [

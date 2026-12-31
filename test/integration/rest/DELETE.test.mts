@@ -76,7 +76,7 @@ describe('DELETE /rest', () => {
         headers.setAuthorization(`${BEARER} ${tokenUser}`);
 
         // when
-        const { status } = await client.delete(`/60`, { headers });
+        const { status } = await client.delete('/60', { headers });
 
         // then
         expect(status).toBe(HttpStatusCode.Forbidden);
