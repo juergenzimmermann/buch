@@ -15,11 +15,9 @@
 
 # https://pnpm.io/settings
 
-# https://pnpm.io/settings/dependency-resolution#minimumreleaseage
-# default: 1 Tag = 24 * 60 Minuten
-#minimumReleaseAge: 1440
-# 1 Woche
-#minimumReleaseAge: 10080
+# https://pnpm.io/13.x/settings/dependency-resolution#agepolicy default: 1 Tag
+# agePolicy:
+#   min: 1d
 
 # https://pnpm.io/settings/cli#pmonfail
 pmOnFail: error
